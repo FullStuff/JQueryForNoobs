@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f5">
+  <title>jQuery Core 4 — Référence avec exemples</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://code.jquery.com/jquery-4.1.0.min.js"></script>
+  <script defer src="api-catalog.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Référence jQuery Core"><span class="brand-mark">$</span><span>jQuery Core <span class="brand-muted">/ Référence</span></span></a>
+    <a class="version" href="https://api.jquery.com/?version=4" target="_blank" rel="noreferrer">Version 4.1 · Documentation officielle ↗</a>
+  </header>
+  <main class="doc-layout">
+    <aside class="sidebar" aria-label="Navigation des API">
+      <label class="search-label" for="api-search">Rechercher une API</label>
+      <div class="search-box"><span aria-hidden="true">⌕</span><input id="api-search" type="search" placeholder="Ex. .addClass()" autocomplete="off"></div>
+      <div class="sidebar-summary"><span>Entrées de l’API officielle</span><span id="api-count"></span></div>
+      <nav id="api-list" class="api-list" aria-label="API par ordre alphabétique"></nav>
+      <a class="official-link" href="https://api.jquery.com/?version=4" target="_blank" rel="noreferrer">Ouvrir l’index officiel complet ↗</a>
+    </aside>
+    <article class="documentation" aria-live="polite">
+      <div class="doc-heading">
+        <div><p class="breadcrumb">jQuery Core <span>/</span> <span id="api-category"></span></p><h1 id="api-title">Sélectionnez une API</h1></div>
+        <a id="api-doc-link" class="api-doc-link" href="https://api.jquery.com/?version=4" target="_blank" rel="noreferrer">Fiche officielle ↗</a>
+      </div>
+      <p class="api-description" id="api-explanation">Choisissez une entrée dans la liste pour afficher son explication et un exemple complet.</p>
+      <details class="official-description"><summary>Résumé officiel (anglais)</summary><p id="api-description" lang="en"></p></details>
+      <section class="example-section" aria-labelledby="example-title">
+        <div class="example-heading"><div><p class="section-label">EXEMPLE INTERACTIF</p><h2 id="example-title">Code et résultat</h2></div><button class="run-button" id="run-example" type="button">Exécuter à nouveau <span>↻</span></button></div>
+        <div class="example-layout">
+          <div class="source-column">
+            <section class="source-panel"><div class="source-header"><h3>Page HTML complète</h3><button class="copy-button" data-copy="page" type="button">Copier la page</button></div><pre><code id="page-code"></code></pre></section>
+          </div>
+          <section class="result-panel"><div class="source-header"><h3>Résultat</h3><span class="live-state"><i></i> Aperçu</span></div><iframe id="result-frame" title="Résultat de l’exemple" sandbox="allow-scripts"></iframe></section>
+        </div>
+        <p class="example-note" id="example-note"></p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

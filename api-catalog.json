@@ -1,0 +1,1976 @@
+[
+  {
+    "name": ".add()",
+    "url": "https://api.jquery.com/add/",
+    "description": "Create a new jQuery object with elements added to the set of matched elements.",
+    "category": "Traversing / Miscellaneous Traversing"
+  },
+  {
+    "name": ".addBack()",
+    "url": "https://api.jquery.com/addBack/",
+    "description": "Add the previous set of elements on the stack to the current set, optionally filtered by a selector.",
+    "category": "Traversing / Miscellaneous Traversing"
+  },
+  {
+    "name": ".addClass()",
+    "url": "https://api.jquery.com/addClass/",
+    "description": "Adds the specified class(es) to each element in the set of matched elements.",
+    "category": "Attributes / Manipulation / Class Attribute / CSS"
+  },
+  {
+    "name": ".after()",
+    "url": "https://api.jquery.com/after/",
+    "description": "Insert content, specified by the parameter, after each element in the set of matched elements.",
+    "category": "Manipulation / DOM Insertion, Outside"
+  },
+  {
+    "name": "Ajax Events",
+    "url": "https://api.jquery.com/Ajax_Events/",
+    "description": "Ajax requests produce a number of different events that you can subscribe to. Here’s a full list of the events and in what order they are triggered. There are two types of events: Local Events These are callbacks that you can subscribe to within the Ajax request object, like so: 1 2 3 4 5 … Continue reading →",
+    "category": "Autres"
+  },
+  {
+    "name": "ajaxComplete event",
+    "url": "https://api.jquery.com/ajaxComplete/",
+    "description": "Register a handler to be called when Ajax requests complete. This is an AjaxEvent.",
+    "category": "Ajax / Global Ajax Event Handlers"
+  },
+  {
+    "name": ".ajaxComplete()",
+    "url": "https://api.jquery.com/ajaxComplete-shorthand/",
+    "description": "Register a handler to be called when Ajax requests complete. This is an AjaxEvent.",
+    "category": "Deprecated / Deprecated 3.5 / Ajax / Global Ajax Event Handlers"
+  },
+  {
+    "name": "ajaxError event",
+    "url": "https://api.jquery.com/ajaxError/",
+    "description": "Register a handler to be called when Ajax requests complete with an error. This is an Ajax Event.",
+    "category": "Ajax / Global Ajax Event Handlers"
+  },
+  {
+    "name": ".ajaxError()",
+    "url": "https://api.jquery.com/ajaxError-shorthand/",
+    "description": "Register a handler to be called when Ajax requests complete with an error. This is an Ajax Event.",
+    "category": "Deprecated / Deprecated 3.5 / Ajax / Global Ajax Event Handlers"
+  },
+  {
+    "name": "ajaxSend event",
+    "url": "https://api.jquery.com/ajaxSend/",
+    "description": "Attach a function to be executed before an Ajax request is sent. This is an Ajax Event.",
+    "category": "Ajax / Global Ajax Event Handlers"
+  },
+  {
+    "name": ".ajaxSend()",
+    "url": "https://api.jquery.com/ajaxSend-shorthand/",
+    "description": "Attach a function to be executed before an Ajax request is sent. This is an Ajax Event.",
+    "category": "Deprecated / Deprecated 3.5 / Ajax / Global Ajax Event Handlers"
+  },
+  {
+    "name": "ajaxStart event",
+    "url": "https://api.jquery.com/ajaxStart/",
+    "description": "Register a handler to be called when the first Ajax request begins. This is an Ajax Event.",
+    "category": "Ajax / Global Ajax Event Handlers"
+  },
+  {
+    "name": ".ajaxStart()",
+    "url": "https://api.jquery.com/ajaxStart-shorthand/",
+    "description": "Register a handler to be called when the first Ajax request begins. This is an Ajax Event.",
+    "category": "Deprecated / Deprecated 3.5 / Ajax / Global Ajax Event Handlers"
+  },
+  {
+    "name": "ajaxStop event",
+    "url": "https://api.jquery.com/ajaxStop/",
+    "description": "Register a handler to be called when all Ajax requests have completed. This is an Ajax Event.",
+    "category": "Ajax / Global Ajax Event Handlers"
+  },
+  {
+    "name": ".ajaxStop()",
+    "url": "https://api.jquery.com/ajaxStop-shorthand/",
+    "description": "Register a handler to be called when all Ajax requests have completed. This is an Ajax Event.",
+    "category": "Deprecated / Deprecated 3.5 / Ajax / Global Ajax Event Handlers"
+  },
+  {
+    "name": "ajaxSuccess event",
+    "url": "https://api.jquery.com/ajaxSuccess/",
+    "description": "Attach a function to be executed whenever an Ajax request completes successfully. This is an Ajax Event.",
+    "category": "Ajax / Global Ajax Event Handlers"
+  },
+  {
+    "name": ".ajaxSuccess()",
+    "url": "https://api.jquery.com/ajaxSuccess-shorthand/",
+    "description": "Attach a function to be executed whenever an Ajax request completes successfully. This is an Ajax Event.",
+    "category": "Deprecated / Deprecated 3.5 / Ajax / Global Ajax Event Handlers"
+  },
+  {
+    "name": "All Selector (“*”)",
+    "url": "https://api.jquery.com/all-selector/",
+    "description": "Selects all elements.",
+    "category": "Selectors / Basic"
+  },
+  {
+    "name": ".animate()",
+    "url": "https://api.jquery.com/animate/",
+    "description": "Perform a custom animation of a set of CSS properties.",
+    "category": "Effects / Custom"
+  },
+  {
+    "name": ":animated Selector",
+    "url": "https://api.jquery.com/animated-selector/",
+    "description": "Select all elements that are in the progress of an animation at the time the selector is run.",
+    "category": "Selectors / Basic Filter / Selectors / jQuery Extensions"
+  },
+  {
+    "name": ".append()",
+    "url": "https://api.jquery.com/append/",
+    "description": "Insert content, specified by the parameter, to the end of each element in the set of matched elements.",
+    "category": "Manipulation / DOM Insertion, Inside"
+  },
+  {
+    "name": ".appendTo()",
+    "url": "https://api.jquery.com/appendTo/",
+    "description": "Insert every element in the set of matched elements to the end of the target.",
+    "category": "Manipulation / DOM Insertion, Inside"
+  },
+  {
+    "name": ".attr()",
+    "url": "https://api.jquery.com/attr/",
+    "description": "Get the value of an attribute for the first element in the set of matched elements or set one or more attributes for every matched element.",
+    "category": "Attributes / Manipulation / General Attributes"
+  },
+  {
+    "name": "Attribute Contains Prefix Selector [name|=”value”]",
+    "url": "https://api.jquery.com/attribute-contains-prefix-selector/",
+    "description": "Selects elements that have the specified attribute with a value either equal to a given string or starting with that string followed by a hyphen (-).",
+    "category": "Selectors / Attribute"
+  },
+  {
+    "name": "Attribute Contains Selector [name*=”value”]",
+    "url": "https://api.jquery.com/attribute-contains-selector/",
+    "description": "Selects elements that have the specified attribute with a value containing a given substring.",
+    "category": "Selectors / Attribute"
+  },
+  {
+    "name": "Attribute Contains Word Selector [name~=”value”]",
+    "url": "https://api.jquery.com/attribute-contains-word-selector/",
+    "description": "Selects elements that have the specified attribute with a value containing a given word, delimited by spaces.",
+    "category": "Selectors / Attribute"
+  },
+  {
+    "name": "Attribute Ends With Selector [name$=”value”]",
+    "url": "https://api.jquery.com/attribute-ends-with-selector/",
+    "description": "Selects elements that have the specified attribute with a value ending exactly with a given string. The comparison is case sensitive.",
+    "category": "Selectors / Attribute"
+  },
+  {
+    "name": "Attribute Equals Selector [name=”value”]",
+    "url": "https://api.jquery.com/attribute-equals-selector/",
+    "description": "Selects elements that have the specified attribute with a value exactly equal to a certain value.",
+    "category": "Selectors / Attribute"
+  },
+  {
+    "name": "Attribute Not Equal Selector [name!=”value”]",
+    "url": "https://api.jquery.com/attribute-not-equal-selector/",
+    "description": "Select elements that either don’t have the specified attribute, or do have the specified attribute but not with a certain value.",
+    "category": "Selectors / Attribute / Selectors / jQuery Extensions"
+  },
+  {
+    "name": "Attribute Starts With Selector [name^=”value”]",
+    "url": "https://api.jquery.com/attribute-starts-with-selector/",
+    "description": "Selects elements that have the specified attribute with a value beginning exactly with a given string.",
+    "category": "Selectors / Attribute"
+  },
+  {
+    "name": ".before()",
+    "url": "https://api.jquery.com/before/",
+    "description": "Insert content, specified by the parameter, before each element in the set of matched elements.",
+    "category": "Manipulation / DOM Insertion, Outside"
+  },
+  {
+    "name": ".bind()",
+    "url": "https://api.jquery.com/bind/",
+    "description": "Attach a handler to an event for the elements.",
+    "category": "Deprecated / Deprecated 3.0 / Events / Event Handler Attachment"
+  },
+  {
+    "name": "blur event",
+    "url": "https://api.jquery.com/blur/",
+    "description": "Bind an event handler to the “blur” event, or trigger that event on an element.",
+    "category": "Events / Form Events / Forms"
+  },
+  {
+    "name": ".blur()",
+    "url": "https://api.jquery.com/blur-shorthand/",
+    "description": "Bind an event handler to the “blur” event, or trigger that event on an element.",
+    "category": "Deprecated / Deprecated 3.3 / Events / Form Events / Forms"
+  },
+  {
+    "name": ":button Selector",
+    "url": "https://api.jquery.com/button-selector/",
+    "description": "Selects all button elements and elements of type button.",
+    "category": "Selectors / Form / Selectors / jQuery Extensions"
+  },
+  {
+    "name": "callbacks.add()",
+    "url": "https://api.jquery.com/callbacks.add/",
+    "description": "Add a callback or a collection of callbacks to a callback list.",
+    "category": "Callbacks Object"
+  },
+  {
+    "name": "callbacks.disable()",
+    "url": "https://api.jquery.com/callbacks.disable/",
+    "description": "Disable a callback list from doing anything more.",
+    "category": "Callbacks Object"
+  },
+  {
+    "name": "callbacks.disabled()",
+    "url": "https://api.jquery.com/callbacks.disabled/",
+    "description": "Determine if the callbacks list has been disabled.",
+    "category": "Callbacks Object"
+  },
+  {
+    "name": "callbacks.empty()",
+    "url": "https://api.jquery.com/callbacks.empty/",
+    "description": "Remove all of the callbacks from a list.",
+    "category": "Callbacks Object"
+  },
+  {
+    "name": "callbacks.fire()",
+    "url": "https://api.jquery.com/callbacks.fire/",
+    "description": "Call all of the callbacks with the given arguments.",
+    "category": "Callbacks Object"
+  },
+  {
+    "name": "callbacks.fired()",
+    "url": "https://api.jquery.com/callbacks.fired/",
+    "description": "Determine if the callbacks have already been called at least once.",
+    "category": "Callbacks Object"
+  },
+  {
+    "name": "callbacks.fireWith()",
+    "url": "https://api.jquery.com/callbacks.fireWith/",
+    "description": "Call all callbacks in a list with the given context and arguments.",
+    "category": "Callbacks Object"
+  },
+  {
+    "name": "callbacks.has()",
+    "url": "https://api.jquery.com/callbacks.has/",
+    "description": "Determine whether or not the list has any callbacks attached. If a callback is provided as an argument, determine whether it is in a list.",
+    "category": "Callbacks Object"
+  },
+  {
+    "name": "callbacks.lock()",
+    "url": "https://api.jquery.com/callbacks.lock/",
+    "description": "Lock a callback list in its current state.",
+    "category": "Callbacks Object"
+  },
+  {
+    "name": "callbacks.locked()",
+    "url": "https://api.jquery.com/callbacks.locked/",
+    "description": "Determine if the callbacks list has been locked.",
+    "category": "Callbacks Object"
+  },
+  {
+    "name": "callbacks.remove()",
+    "url": "https://api.jquery.com/callbacks.remove/",
+    "description": "Remove a callback or a collection of callbacks from a callback list.",
+    "category": "Callbacks Object"
+  },
+  {
+    "name": "change event",
+    "url": "https://api.jquery.com/change/",
+    "description": "Bind an event handler to the “change” event, or trigger that event on an element.",
+    "category": "Events / Form Events / Forms"
+  },
+  {
+    "name": ".change()",
+    "url": "https://api.jquery.com/change-shorthand/",
+    "description": "Bind an event handler to the “change” event, or trigger that event on an element.",
+    "category": "Deprecated / Deprecated 3.3 / Events / Form Events"
+  },
+  {
+    "name": ":checkbox Selector",
+    "url": "https://api.jquery.com/checkbox-selector/",
+    "description": "Selects all elements of type checkbox.",
+    "category": "Selectors / Form / Selectors / jQuery Extensions"
+  },
+  {
+    "name": ":checked Selector",
+    "url": "https://api.jquery.com/checked-selector/",
+    "description": "Matches all elements that are checked or selected.",
+    "category": "Selectors / Form"
+  },
+  {
+    "name": "Child Selector (“parent > child”)",
+    "url": "https://api.jquery.com/child-selector/",
+    "description": "Selects all direct child elements specified by “child” of elements specified by “parent”.",
+    "category": "Selectors / Hierarchy"
+  },
+  {
+    "name": ".children()",
+    "url": "https://api.jquery.com/children/",
+    "description": "Get the children of each element in the set of matched elements, optionally filtered by a selector.",
+    "category": "Traversing / Tree Traversal"
+  },
+  {
+    "name": "Class Selector (“.class”)",
+    "url": "https://api.jquery.com/class-selector/",
+    "description": "Selects all elements with the given class.",
+    "category": "Selectors / Basic"
+  },
+  {
+    "name": ".clearQueue()",
+    "url": "https://api.jquery.com/clearQueue/",
+    "description": "Remove from the queue all items that have not yet been run.",
+    "category": "Effects / Custom / Data / Utilities"
+  },
+  {
+    "name": "click event",
+    "url": "https://api.jquery.com/click/",
+    "description": "Bind an event handler to the “click” event, or trigger that event on an element.",
+    "category": "Events / Mouse Events"
+  },
+  {
+    "name": ".click()",
+    "url": "https://api.jquery.com/click-shorthand/",
+    "description": "Bind an event handler to the “click” event, or trigger that event on an element.",
+    "category": "Deprecated / Deprecated 3.3 / Events / Mouse Events"
+  },
+  {
+    "name": ".clone()",
+    "url": "https://api.jquery.com/clone/",
+    "description": "Create a deep copy of the set of matched elements.",
+    "category": "Manipulation / Copying"
+  },
+  {
+    "name": ".closest()",
+    "url": "https://api.jquery.com/closest/",
+    "description": "For each element in the set, get the first element that matches the selector by testing the element itself and traversing up through its ancestors in the DOM tree.",
+    "category": "Traversing / Tree Traversal"
+  },
+  {
+    "name": ":contains() Selector",
+    "url": "https://api.jquery.com/contains-selector/",
+    "description": "Select all elements that contain the specified text.",
+    "category": "Selectors / Content Filter / Selectors / jQuery Extensions"
+  },
+  {
+    "name": ".contents()",
+    "url": "https://api.jquery.com/contents/",
+    "description": "Get the children of each element in the set of matched elements, including text and comment nodes.",
+    "category": "Traversing / Miscellaneous Traversing"
+  },
+  {
+    "name": "contextmenu event",
+    "url": "https://api.jquery.com/contextmenu/",
+    "description": "Bind an event handler to the “contextmenu” event, or trigger that event on an element.",
+    "category": "Events / Mouse Events"
+  },
+  {
+    "name": ".contextmenu()",
+    "url": "https://api.jquery.com/contextmenu-shorthand/",
+    "description": "Bind an event handler to the “contextmenu” event, or trigger that event on an element.",
+    "category": "Deprecated / Deprecated 3.3 / Events / Mouse Events"
+  },
+  {
+    "name": ".css()",
+    "url": "https://api.jquery.com/css/",
+    "description": "Get the value of a computed style property for the first element in the set of matched elements or set one or more CSS properties for every matched element.",
+    "category": "CSS / Manipulation / Style Properties"
+  },
+  {
+    "name": ".data()",
+    "url": "https://api.jquery.com/data/",
+    "description": "Store arbitrary data associated with the matched elements or return the value at the named data store for the first element in the set of matched elements.",
+    "category": "Data / Miscellaneous / Data Storage"
+  },
+  {
+    "name": "dblclick event",
+    "url": "https://api.jquery.com/dblclick/",
+    "description": "Bind an event handler to the “dblclick” event, or trigger that event on an element.",
+    "category": "Events / Mouse Events"
+  },
+  {
+    "name": ".dblclick()",
+    "url": "https://api.jquery.com/dblclick-shorthand/",
+    "description": "Bind an event handler to the “dblclick” event, or trigger that event on an element.",
+    "category": "Deprecated / Deprecated 3.3 / Events / Mouse Events"
+  },
+  {
+    "name": "deferred.always()",
+    "url": "https://api.jquery.com/deferred.always/",
+    "description": "Add handlers to be called when the Deferred object is either resolved or rejected.",
+    "category": "Deferred Object"
+  },
+  {
+    "name": "deferred.catch()",
+    "url": "https://api.jquery.com/deferred.catch/",
+    "description": "Add handlers to be called when the Deferred object is rejected.",
+    "category": "Deferred Object"
+  },
+  {
+    "name": "deferred.done()",
+    "url": "https://api.jquery.com/deferred.done/",
+    "description": "Add handlers to be called when the Deferred object is resolved.",
+    "category": "Deferred Object"
+  },
+  {
+    "name": "deferred.fail()",
+    "url": "https://api.jquery.com/deferred.fail/",
+    "description": "Add handlers to be called when the Deferred object is rejected.",
+    "category": "Deferred Object"
+  },
+  {
+    "name": "deferred.notify()",
+    "url": "https://api.jquery.com/deferred.notify/",
+    "description": "Call the progressCallbacks on a Deferred object with the given args.",
+    "category": "Deferred Object"
+  },
+  {
+    "name": "deferred.notifyWith()",
+    "url": "https://api.jquery.com/deferred.notifyWith/",
+    "description": "Call the progressCallbacks on a Deferred object with the given context and args.",
+    "category": "Deferred Object"
+  },
+  {
+    "name": "deferred.pipe()",
+    "url": "https://api.jquery.com/deferred.pipe/",
+    "description": "Utility method to filter and/or chain Deferreds.",
+    "category": "Deferred Object / Deprecated / Deprecated 1.8"
+  },
+  {
+    "name": "deferred.progress()",
+    "url": "https://api.jquery.com/deferred.progress/",
+    "description": "Add handlers to be called when the Deferred object generates progress notifications.",
+    "category": "Deferred Object"
+  },
+  {
+    "name": "deferred.promise()",
+    "url": "https://api.jquery.com/deferred.promise/",
+    "description": "Return a Deferred’s Promise object.",
+    "category": "Deferred Object"
+  },
+  {
+    "name": "deferred.reject()",
+    "url": "https://api.jquery.com/deferred.reject/",
+    "description": "Reject a Deferred object and call any failCallbacks with the given args.",
+    "category": "Deferred Object"
+  },
+  {
+    "name": "deferred.rejectWith()",
+    "url": "https://api.jquery.com/deferred.rejectWith/",
+    "description": "Reject a Deferred object and call any failCallbacks with the given context and args.",
+    "category": "Deferred Object"
+  },
+  {
+    "name": "deferred.resolve()",
+    "url": "https://api.jquery.com/deferred.resolve/",
+    "description": "Resolve a Deferred object and call any doneCallbacks with the given args.",
+    "category": "Deferred Object"
+  },
+  {
+    "name": "deferred.resolveWith()",
+    "url": "https://api.jquery.com/deferred.resolveWith/",
+    "description": "Resolve a Deferred object and call any doneCallbacks with the given context and args.",
+    "category": "Deferred Object"
+  },
+  {
+    "name": "deferred.state()",
+    "url": "https://api.jquery.com/deferred.state/",
+    "description": "Determine the current state of a Deferred object.",
+    "category": "Deferred Object"
+  },
+  {
+    "name": "deferred.then()",
+    "url": "https://api.jquery.com/deferred.then/",
+    "description": "Add handlers to be called when the Deferred object is resolved, rejected, or still in progress.",
+    "category": "Deferred Object"
+  },
+  {
+    "name": ".delay()",
+    "url": "https://api.jquery.com/delay/",
+    "description": "Set a timer to delay execution of subsequent items in the queue.",
+    "category": "Effects / Custom"
+  },
+  {
+    "name": ".delegate()",
+    "url": "https://api.jquery.com/delegate/",
+    "description": "Attach a handler to one or more events for all elements that match the selector, now or in the future, based on a specific set of root elements.",
+    "category": "Deprecated / Deprecated 3.0 / Events / Event Handler Attachment"
+  },
+  {
+    "name": ".dequeue()",
+    "url": "https://api.jquery.com/dequeue/",
+    "description": "Execute the next function on the queue for the matched elements.",
+    "category": "Effects / Custom / Data / Utilities"
+  },
+  {
+    "name": "Descendant Selector (“ancestor descendant”)",
+    "url": "https://api.jquery.com/descendant-selector/",
+    "description": "Selects all elements that are descendants of a given ancestor.",
+    "category": "Selectors / Hierarchy"
+  },
+  {
+    "name": ".detach()",
+    "url": "https://api.jquery.com/detach/",
+    "description": "Remove the set of matched elements from the DOM.",
+    "category": "Manipulation / DOM Removal"
+  },
+  {
+    "name": ":disabled Selector",
+    "url": "https://api.jquery.com/disabled-selector/",
+    "description": "Selects all elements that are disabled.",
+    "category": "Selectors / Form"
+  },
+  {
+    "name": ".each()",
+    "url": "https://api.jquery.com/each/",
+    "description": "Iterate over a jQuery object, executing a function for each matched element.",
+    "category": "Miscellaneous / Collection Manipulation / Traversing"
+  },
+  {
+    "name": "Element Selector (“element”)",
+    "url": "https://api.jquery.com/element-selector/",
+    "description": "Selects all elements with the given tag name.",
+    "category": "Selectors / Basic"
+  },
+  {
+    "name": ".empty()",
+    "url": "https://api.jquery.com/empty/",
+    "description": "Remove all child nodes of the set of matched elements from the DOM.",
+    "category": "Manipulation / DOM Removal"
+  },
+  {
+    "name": ":empty Selector",
+    "url": "https://api.jquery.com/empty-selector/",
+    "description": "Select all elements that have no children (including text nodes).",
+    "category": "Selectors / Content Filter"
+  },
+  {
+    "name": ":enabled Selector",
+    "url": "https://api.jquery.com/enabled-selector/",
+    "description": "Selects all elements that are enabled.",
+    "category": "Selectors / Form"
+  },
+  {
+    "name": ".end()",
+    "url": "https://api.jquery.com/end/",
+    "description": "End the most recent filtering operation in the current chain and return the set of matched elements to its previous state.",
+    "category": "Traversing / Miscellaneous Traversing"
+  },
+  {
+    "name": ".eq()",
+    "url": "https://api.jquery.com/eq/",
+    "description": "Reduce the set of matched elements to the one at the specified index.",
+    "category": "Traversing / Filtering"
+  },
+  {
+    "name": ":eq() Selector",
+    "url": "https://api.jquery.com/eq-selector/",
+    "description": "Select the element at index n within the matched set.",
+    "category": "Selectors / Basic Filter / Deprecated / Deprecated 3.4 / Selectors / jQuery Extensions"
+  },
+  {
+    "name": "error event",
+    "url": "https://api.jquery.com/error/",
+    "description": "Bind an event handler to the “error” event, or trigger that event on an element.",
+    "category": "Events / Browser Events"
+  },
+  {
+    "name": ".even()",
+    "url": "https://api.jquery.com/even/",
+    "description": "Reduce the set of matched elements to the even ones in the set, numbered from zero.",
+    "category": "Traversing / Filtering"
+  },
+  {
+    "name": ":even Selector",
+    "url": "https://api.jquery.com/even-selector/",
+    "description": "Selects even elements, zero-indexed.  See also :odd.",
+    "category": "Selectors / Basic Filter / Deprecated / Deprecated 3.4 / Selectors / jQuery Extensions"
+  },
+  {
+    "name": "event.currentTarget",
+    "url": "https://api.jquery.com/event.currentTarget/",
+    "description": "The current DOM element within the event bubbling phase.",
+    "category": "Events / Event Object"
+  },
+  {
+    "name": "event.data",
+    "url": "https://api.jquery.com/event.data/",
+    "description": "An optional object of data passed to an event method when the current executing handler is bound.",
+    "category": "Events / Event Object"
+  },
+  {
+    "name": "event.delegateTarget",
+    "url": "https://api.jquery.com/event.delegateTarget/",
+    "description": "The element where the currently-called jQuery event handler was attached.",
+    "category": "Events / Event Object / Events"
+  },
+  {
+    "name": "event.isDefaultPrevented()",
+    "url": "https://api.jquery.com/event.isDefaultPrevented/",
+    "description": "Returns whether event.preventDefault() was ever called on this event object.",
+    "category": "Events / Event Object"
+  },
+  {
+    "name": "event.isImmediatePropagationStopped()",
+    "url": "https://api.jquery.com/event.isImmediatePropagationStopped/",
+    "description": "Returns whether event.stopImmediatePropagation() was ever called on this event object.",
+    "category": "Events / Event Object"
+  },
+  {
+    "name": "event.isPropagationStopped()",
+    "url": "https://api.jquery.com/event.isPropagationStopped/",
+    "description": "Returns whether event.stopPropagation() was ever called on this event object.",
+    "category": "Events / Event Object"
+  },
+  {
+    "name": "event.metaKey",
+    "url": "https://api.jquery.com/event.metaKey/",
+    "description": "Indicates whether the META key was pressed when the event fired.",
+    "category": "Events / Event Object"
+  },
+  {
+    "name": "event.namespace",
+    "url": "https://api.jquery.com/event.namespace/",
+    "description": "The namespace specified when the event was triggered.",
+    "category": "Events / Event Object"
+  },
+  {
+    "name": "event.pageX",
+    "url": "https://api.jquery.com/event.pageX/",
+    "description": "The mouse position relative to the left edge of the document.",
+    "category": "Events / Event Object"
+  },
+  {
+    "name": "event.pageY",
+    "url": "https://api.jquery.com/event.pageY/",
+    "description": "The mouse position relative to the top edge of the document.",
+    "category": "Events / Event Object"
+  },
+  {
+    "name": "event.preventDefault()",
+    "url": "https://api.jquery.com/event.preventDefault/",
+    "description": "If this method is called, the default action of the event will not be triggered.",
+    "category": "Events / Event Object"
+  },
+  {
+    "name": "event.relatedTarget",
+    "url": "https://api.jquery.com/event.relatedTarget/",
+    "description": "The other DOM element involved in the event, if any.",
+    "category": "Events / Event Object"
+  },
+  {
+    "name": "event.result",
+    "url": "https://api.jquery.com/event.result/",
+    "description": "The last value returned by an event handler that was triggered by this event, unless the value was undefined.",
+    "category": "Events / Event Object"
+  },
+  {
+    "name": "event.stopImmediatePropagation()",
+    "url": "https://api.jquery.com/event.stopImmediatePropagation/",
+    "description": "Keeps the rest of the handlers from being executed and prevents the event from bubbling up the DOM tree.",
+    "category": "Events / Event Object"
+  },
+  {
+    "name": "event.stopPropagation()",
+    "url": "https://api.jquery.com/event.stopPropagation/",
+    "description": "Prevents the event from bubbling up the DOM tree, preventing any parent handlers from being notified of the event.",
+    "category": "Events / Event Object"
+  },
+  {
+    "name": "event.target",
+    "url": "https://api.jquery.com/event.target/",
+    "description": "The DOM element that initiated the event.",
+    "category": "Events / Event Object"
+  },
+  {
+    "name": "event.timeStamp",
+    "url": "https://api.jquery.com/event.timeStamp/",
+    "description": "The difference in milliseconds between the time the browser created the event and January 1, 1970.",
+    "category": "Events / Event Object"
+  },
+  {
+    "name": "event.type",
+    "url": "https://api.jquery.com/event.type/",
+    "description": "Describes the nature of the event.",
+    "category": "Events / Event Object"
+  },
+  {
+    "name": "event.which",
+    "url": "https://api.jquery.com/event.which/",
+    "description": "For key or mouse events, this property indicates the specific key or button that was pressed.",
+    "category": "Events / Event Object"
+  },
+  {
+    "name": ".fadeIn()",
+    "url": "https://api.jquery.com/fadeIn/",
+    "description": "Display the matched elements by fading them to opaque.",
+    "category": "Effects / Fading"
+  },
+  {
+    "name": ".fadeOut()",
+    "url": "https://api.jquery.com/fadeOut/",
+    "description": "Hide the matched elements by fading them to transparent.",
+    "category": "Effects / Fading"
+  },
+  {
+    "name": ".fadeTo()",
+    "url": "https://api.jquery.com/fadeTo/",
+    "description": "Adjust the opacity of the matched elements.",
+    "category": "Effects / Fading"
+  },
+  {
+    "name": ".fadeToggle()",
+    "url": "https://api.jquery.com/fadeToggle/",
+    "description": "Display or hide the matched elements by animating their opacity.",
+    "category": "Effects / Effects / Fading"
+  },
+  {
+    "name": ":file Selector",
+    "url": "https://api.jquery.com/file-selector/",
+    "description": "Selects all elements of type file.",
+    "category": "Selectors / Form / Selectors / jQuery Extensions"
+  },
+  {
+    "name": ".filter()",
+    "url": "https://api.jquery.com/filter/",
+    "description": "Reduce the set of matched elements to those that match the selector or pass the function’s test.",
+    "category": "Traversing / Filtering"
+  },
+  {
+    "name": ".find()",
+    "url": "https://api.jquery.com/find/",
+    "description": "Get the descendants of each element in the current set of matched elements, filtered by a selector, jQuery object, or element.",
+    "category": "Traversing / Tree Traversal"
+  },
+  {
+    "name": ".finish()",
+    "url": "https://api.jquery.com/finish/",
+    "description": "Stop the currently-running animation, remove all queued animations, and complete all animations for the matched elements.",
+    "category": "Effects / Custom"
+  },
+  {
+    "name": ".first()",
+    "url": "https://api.jquery.com/first/",
+    "description": "Reduce the set of matched elements to the first in the set.",
+    "category": "Traversing / Filtering"
+  },
+  {
+    "name": ":first-child Selector",
+    "url": "https://api.jquery.com/first-child-selector/",
+    "description": "Selects all elements that are the first child of their parent.",
+    "category": "Selectors / Child Filter"
+  },
+  {
+    "name": ":first-of-type Selector",
+    "url": "https://api.jquery.com/first-of-type-selector/",
+    "description": "Selects all elements that are the first among siblings of the same element name.",
+    "category": "Selectors / Child Filter"
+  },
+  {
+    "name": ":first Selector",
+    "url": "https://api.jquery.com/first-selector/",
+    "description": "Selects the first matched DOM element.",
+    "category": "Selectors / Basic Filter / Deprecated / Deprecated 3.4 / Selectors / jQuery Extensions"
+  },
+  {
+    "name": "focus event",
+    "url": "https://api.jquery.com/focus/",
+    "description": "Bind an event handler to the “focus” event, or trigger that event on an element.",
+    "category": "Events / Form Events / Forms"
+  },
+  {
+    "name": ":focus Selector",
+    "url": "https://api.jquery.com/focus-selector/",
+    "description": "Selects element if it is currently focused.",
+    "category": "Selectors / Basic Filter / Selectors / Form"
+  },
+  {
+    "name": ".focus()",
+    "url": "https://api.jquery.com/focus-shorthand/",
+    "description": "Bind an event handler to the “focus” event, or trigger that event on an element.",
+    "category": "Deprecated / Deprecated 3.3 / Events / Form Events / Forms"
+  },
+  {
+    "name": "focusin event",
+    "url": "https://api.jquery.com/focusin/",
+    "description": "Bind an event handler to the “focusin” event, or trigger that event on an element.",
+    "category": "Events / Form Events / Forms"
+  },
+  {
+    "name": ".focusin()",
+    "url": "https://api.jquery.com/focusin-shorthand/",
+    "description": "Bind an event handler to the “focusin” event, or trigger that event on an element.",
+    "category": "Deprecated / Deprecated 3.3 / Events / Form Events / Forms"
+  },
+  {
+    "name": "focusout event",
+    "url": "https://api.jquery.com/focusout/",
+    "description": "Bind an event handler to the “focusout” event, or trigger that event on an element.",
+    "category": "Events / Form Events / Forms"
+  },
+  {
+    "name": ".focusout()",
+    "url": "https://api.jquery.com/focusout-shorthand/",
+    "description": "Bind an event handler to the “focusout” event, or trigger that event on an element.",
+    "category": "Deprecated / Deprecated 3.3 / Events / Form Events / Forms"
+  },
+  {
+    "name": ".get()",
+    "url": "https://api.jquery.com/get/",
+    "description": "Retrieve the DOM elements matched by the jQuery object.",
+    "category": "Miscellaneous / DOM Element Methods"
+  },
+  {
+    "name": ":gt() Selector",
+    "url": "https://api.jquery.com/gt-selector/",
+    "description": "Select all elements at an index greater than index within the matched set.",
+    "category": "Selectors / Basic Filter / Deprecated / Deprecated 3.4 / Selectors / jQuery Extensions"
+  },
+  {
+    "name": ".has()",
+    "url": "https://api.jquery.com/has/",
+    "description": "Reduce the set of matched elements to those that have a descendant that matches the selector or DOM element.",
+    "category": "Traversing / Filtering"
+  },
+  {
+    "name": "Has Attribute Selector [name]",
+    "url": "https://api.jquery.com/has-attribute-selector/",
+    "description": "Selects elements that have the specified attribute, with any value.",
+    "category": "Selectors / Attribute"
+  },
+  {
+    "name": ":has() Selector",
+    "url": "https://api.jquery.com/has-selector/",
+    "description": "Selects elements which contain at least one element that matches the specified selector.",
+    "category": "Selectors / Content Filter / Selectors / jQuery Extensions"
+  },
+  {
+    "name": ".hasClass()",
+    "url": "https://api.jquery.com/hasClass/",
+    "description": "Determine whether any of the matched elements are assigned the given class.",
+    "category": "Attributes / Manipulation / Class Attribute / CSS"
+  },
+  {
+    "name": ":header Selector",
+    "url": "https://api.jquery.com/header-selector/",
+    "description": "Selects all elements that are headers, like h1, h2, h3 and so on.",
+    "category": "Selectors / Basic Filter / Selectors / jQuery Extensions"
+  },
+  {
+    "name": ".height()",
+    "url": "https://api.jquery.com/height/",
+    "description": "Get the current computed height for the first element in the set of matched elements or set the height of every matched element.",
+    "category": "CSS / Dimensions / Manipulation / Style Properties"
+  },
+  {
+    "name": ":hidden Selector",
+    "url": "https://api.jquery.com/hidden-selector/",
+    "description": "Selects all elements that are hidden.",
+    "category": "Selectors / jQuery Extensions / Selectors / Visibility Filter"
+  },
+  {
+    "name": ".hide()",
+    "url": "https://api.jquery.com/hide/",
+    "description": "Hide the matched elements.",
+    "category": "Effects / Basics"
+  },
+  {
+    "name": ".hover()",
+    "url": "https://api.jquery.com/hover/",
+    "description": "Bind one or two handlers to the matched elements, to be executed when the mouse pointer enters and leaves the elements.",
+    "category": "Deprecated / Deprecated 3.3 / Events / Mouse Events"
+  },
+  {
+    "name": ".html()",
+    "url": "https://api.jquery.com/html/",
+    "description": "Get the HTML contents of the first element in the set of matched elements or set the HTML contents of every matched element.",
+    "category": "Attributes / Manipulation / DOM Insertion, Inside"
+  },
+  {
+    "name": "ID Selector (“#id”)",
+    "url": "https://api.jquery.com/id-selector/",
+    "description": "Selects a single element with the given id attribute.",
+    "category": "Selectors / Basic"
+  },
+  {
+    "name": ":image Selector",
+    "url": "https://api.jquery.com/image-selector/",
+    "description": "Selects all elements of type image.",
+    "category": "Selectors / Form / Selectors / jQuery Extensions"
+  },
+  {
+    "name": ".index()",
+    "url": "https://api.jquery.com/index/",
+    "description": "Search for a given element from among the matched elements.",
+    "category": "Miscellaneous / DOM Element Methods"
+  },
+  {
+    "name": ".innerHeight()",
+    "url": "https://api.jquery.com/innerHeight/",
+    "description": "Get the current computed inner height (including padding but not border) for the first element in the set of matched elements or set the inner height of every matched element.",
+    "category": "CSS / Dimensions / Manipulation / Style Properties"
+  },
+  {
+    "name": ".innerWidth()",
+    "url": "https://api.jquery.com/innerWidth/",
+    "description": "Get the current computed inner width (including padding but not border) for the first element in the set of matched elements or set the inner width of every matched element.",
+    "category": "CSS / Dimensions / Manipulation / Style Properties"
+  },
+  {
+    "name": ":input Selector",
+    "url": "https://api.jquery.com/input-selector/",
+    "description": "Selects all input, textarea, select and button elements.",
+    "category": "Selectors / Form / Selectors / jQuery Extensions"
+  },
+  {
+    "name": ".insertAfter()",
+    "url": "https://api.jquery.com/insertAfter/",
+    "description": "Insert every element in the set of matched elements after the target.",
+    "category": "Manipulation / DOM Insertion, Outside"
+  },
+  {
+    "name": ".insertBefore()",
+    "url": "https://api.jquery.com/insertBefore/",
+    "description": "Insert every element in the set of matched elements before the target.",
+    "category": "Manipulation / DOM Insertion, Outside"
+  },
+  {
+    "name": ".is()",
+    "url": "https://api.jquery.com/is/",
+    "description": "Check the current matched set of elements against a selector, element, or jQuery object and return true if at least one of these elements matches the given arguments.",
+    "category": "Traversing / Filtering"
+  },
+  {
+    "name": "jQuery()",
+    "url": "https://api.jquery.com/jQuery/",
+    "description": "Return a collection of matched elements either found in the DOM based on passed argument(s) or created by passing an HTML string.",
+    "category": "Core"
+  },
+  {
+    "name": ".jquery",
+    "url": "https://api.jquery.com/jquery-2/",
+    "description": "A string containing the jQuery version number.",
+    "category": "Internals / Properties / Properties of jQuery Object Instances"
+  },
+  {
+    "name": "jQuery.ajax()",
+    "url": "https://api.jquery.com/jQuery.ajax/",
+    "description": "Perform an asynchronous HTTP (Ajax) request.",
+    "category": "Ajax / Low-Level Interface"
+  },
+  {
+    "name": "jQuery.ajaxPrefilter()",
+    "url": "https://api.jquery.com/jQuery.ajaxPrefilter/",
+    "description": "Handle custom Ajax options or modify existing options before each request is sent and before they are processed by $.ajax().",
+    "category": "Ajax / Low-Level Interface"
+  },
+  {
+    "name": "jQuery.ajaxSetup()",
+    "url": "https://api.jquery.com/jQuery.ajaxSetup/",
+    "description": "Set default values for future Ajax requests. Its use is not recommended.",
+    "category": "Ajax / Low-Level Interface"
+  },
+  {
+    "name": "jQuery.ajaxTransport()",
+    "url": "https://api.jquery.com/jQuery.ajaxTransport/",
+    "description": "Creates an object that handles the actual transmission of Ajax data.",
+    "category": "Ajax / Low-Level Interface"
+  },
+  {
+    "name": "jQuery.Callbacks()",
+    "url": "https://api.jquery.com/jQuery.Callbacks/",
+    "description": "A multi-purpose callbacks list object that provides a powerful way to manage callback lists.",
+    "category": "Callbacks Object"
+  },
+  {
+    "name": "jQuery.contains()",
+    "url": "https://api.jquery.com/jQuery.contains/",
+    "description": "Check to see if a DOM element is a descendant of another DOM element.",
+    "category": "Utilities"
+  },
+  {
+    "name": "jQuery.cssHooks",
+    "url": "https://api.jquery.com/jQuery.cssHooks/",
+    "description": "Hook directly into jQuery to override how particular CSS properties are retrieved or set, normalize CSS property naming, or create custom properties.",
+    "category": "CSS"
+  },
+  {
+    "name": "jQuery.data()",
+    "url": "https://api.jquery.com/jQuery.data/",
+    "description": "Store arbitrary data associated with the specified element and/or return the value that was set.",
+    "category": "Data / Utilities"
+  },
+  {
+    "name": "jQuery.Deferred()",
+    "url": "https://api.jquery.com/jQuery.Deferred/",
+    "description": "A factory function that returns a chainable utility object with methods to register multiple callbacks into callback queues, invoke callback queues, and relay the success or failure state of any synchronous or asynchronous function.",
+    "category": "Deferred Object"
+  },
+  {
+    "name": "jQuery.Deferred.exceptionHook()",
+    "url": "https://api.jquery.com/jQuery.Deferred.exceptionHook/",
+    "description": "Handle errors produced by Deferreds.",
+    "category": "Deferred Object"
+  },
+  {
+    "name": "jQuery.Deferred.getErrorHook()",
+    "url": "https://api.jquery.com/jQuery.Deferred.getErrorHook/",
+    "description": "Return an Error instance with a defined stack.",
+    "category": "Deferred Object"
+  },
+  {
+    "name": "jQuery.dequeue()",
+    "url": "https://api.jquery.com/jQuery.dequeue/",
+    "description": "Execute the next function on the queue for the matched element.",
+    "category": "Data / Utilities"
+  },
+  {
+    "name": "jQuery.each()",
+    "url": "https://api.jquery.com/jQuery.each/",
+    "description": "A generic iterator function, which can be used to seamlessly iterate over both objects and arrays. Arrays and array-like objects with a length property (such as a function’s arguments object) are iterated by numeric index, from 0 to length-1. Other objects are iterated via their named properties.",
+    "category": "Utilities"
+  },
+  {
+    "name": "jQuery.error()",
+    "url": "https://api.jquery.com/jQuery.error/",
+    "description": "Takes a string and throws an exception containing it.",
+    "category": "Internals"
+  },
+  {
+    "name": "jQuery.escapeSelector()",
+    "url": "https://api.jquery.com/jQuery.escapeSelector/",
+    "description": "Escapes any character that has a special meaning in a CSS selector.",
+    "category": "CSS"
+  },
+  {
+    "name": "jQuery.extend()",
+    "url": "https://api.jquery.com/jQuery.extend/",
+    "description": "Merge the contents of two or more objects together into the first object.",
+    "category": "Utilities"
+  },
+  {
+    "name": "jQuery.find()",
+    "url": "https://api.jquery.com/jQuery.find/",
+    "description": "The jQuery selector engine, formerly known as Sizzle, is exposed under jQuery.find. This page describes all the APIs under jQuery.find.",
+    "category": "Autres"
+  },
+  {
+    "name": "jQuery.fn.extend()",
+    "url": "https://api.jquery.com/jQuery.fn.extend/",
+    "description": "Merge the contents of an object onto the jQuery prototype to provide new jQuery instance methods.",
+    "category": "Utilities"
+  },
+  {
+    "name": "jQuery.fx.off",
+    "url": "https://api.jquery.com/jQuery.fx.off/",
+    "description": "Globally disable all animations.",
+    "category": "Effects / Custom / Properties / Properties of the Global jQuery Object"
+  },
+  {
+    "name": "jQuery.get()",
+    "url": "https://api.jquery.com/jQuery.get/",
+    "description": "Load data from the server using a HTTP GET request.",
+    "category": "Ajax / Shorthand Methods"
+  },
+  {
+    "name": "jQuery.getJSON()",
+    "url": "https://api.jquery.com/jQuery.getJSON/",
+    "description": "Load JSON-encoded data from the server using a GET HTTP request.",
+    "category": "Ajax / Shorthand Methods"
+  },
+  {
+    "name": "jQuery.getScript()",
+    "url": "https://api.jquery.com/jQuery.getScript/",
+    "description": "Load a JavaScript file from the server using a GET HTTP request, then execute it.",
+    "category": "Ajax / Shorthand Methods"
+  },
+  {
+    "name": "jQuery.globalEval()",
+    "url": "https://api.jquery.com/jQuery.globalEval/",
+    "description": "Execute some JavaScript code globally.",
+    "category": "Utilities"
+  },
+  {
+    "name": "jQuery.grep()",
+    "url": "https://api.jquery.com/jQuery.grep/",
+    "description": "Finds the elements of an array which satisfy a filter function. The original array is not affected.",
+    "category": "Utilities"
+  },
+  {
+    "name": "jQuery.hasData()",
+    "url": "https://api.jquery.com/jQuery.hasData/",
+    "description": "Determine whether an element has any jQuery data associated with it.",
+    "category": "Data"
+  },
+  {
+    "name": "jQuery.holdReady()",
+    "url": "https://api.jquery.com/jQuery.holdReady/",
+    "description": "Holds or releases the execution of jQuery’s ready event.",
+    "category": "Core / Deprecated / Deprecated 3.2 / Events / Document Loading / Properties / Properties of the Global jQuery Object"
+  },
+  {
+    "name": "jQuery.htmlPrefilter()",
+    "url": "https://api.jquery.com/jQuery.htmlPrefilter/",
+    "description": "Modify and filter HTML strings passed through jQuery manipulation methods.",
+    "category": "Manipulation"
+  },
+  {
+    "name": "jQuery.inArray()",
+    "url": "https://api.jquery.com/jQuery.inArray/",
+    "description": "Search for a specified value within an array and return its index (or -1 if not found).",
+    "category": "Utilities"
+  },
+  {
+    "name": "jQuery.isEmptyObject()",
+    "url": "https://api.jquery.com/jQuery.isEmptyObject/",
+    "description": "Check to see if an object is empty (contains no enumerable properties).",
+    "category": "Utilities"
+  },
+  {
+    "name": "jQuery.isPlainObject()",
+    "url": "https://api.jquery.com/jQuery.isPlainObject/",
+    "description": "Check to see if an object is a plain object (created using “{}” or “new Object”).",
+    "category": "Utilities"
+  },
+  {
+    "name": "jQuery.isXMLDoc()",
+    "url": "https://api.jquery.com/jQuery.isXMLDoc/",
+    "description": "Check to see if a DOM node is within an XML document (or is an XML document).",
+    "category": "Utilities"
+  },
+  {
+    "name": "jQuery.makeArray()",
+    "url": "https://api.jquery.com/jQuery.makeArray/",
+    "description": "Convert an array-like object into a true JavaScript array.",
+    "category": "Utilities"
+  },
+  {
+    "name": "jQuery.map()",
+    "url": "https://api.jquery.com/jQuery.map/",
+    "description": "Translate all items in an array or object to new array of items.",
+    "category": "Utilities"
+  },
+  {
+    "name": "jQuery.merge()",
+    "url": "https://api.jquery.com/jQuery.merge/",
+    "description": "Merge the contents of two arrays together into the first array.",
+    "category": "Utilities"
+  },
+  {
+    "name": "jQuery.noConflict()",
+    "url": "https://api.jquery.com/jQuery.noConflict/",
+    "description": "Relinquish jQuery’s control of the $ variable.",
+    "category": "Core / Miscellaneous / Setup Methods"
+  },
+  {
+    "name": "jQuery.noop()",
+    "url": "https://api.jquery.com/jQuery.noop/",
+    "description": "An empty function.",
+    "category": "Utilities"
+  },
+  {
+    "name": "jQuery.param()",
+    "url": "https://api.jquery.com/jQuery.param/",
+    "description": "Create a serialized representation of an array, a plain object, or a jQuery object suitable for use in a URL query string or Ajax request. In case a jQuery object is passed, it should contain input elements with name/value properties.",
+    "category": "Miscellaneous / Collection Manipulation / Forms / Ajax / Helper Functions"
+  },
+  {
+    "name": "jQuery.parseHTML()",
+    "url": "https://api.jquery.com/jQuery.parseHTML/",
+    "description": "Parses a string into an array of DOM nodes.",
+    "category": "Utilities"
+  },
+  {
+    "name": "jQuery.parseXML()",
+    "url": "https://api.jquery.com/jQuery.parseXML/",
+    "description": "Parses a string into an XML document.",
+    "category": "Utilities"
+  },
+  {
+    "name": "jQuery.post()",
+    "url": "https://api.jquery.com/jQuery.post/",
+    "description": "Send data to the server using a HTTP POST request.",
+    "category": "Ajax / Shorthand Methods"
+  },
+  {
+    "name": "jQuery.proxy()",
+    "url": "https://api.jquery.com/jQuery.proxy/",
+    "description": "Takes a function and returns a new one that will always have a particular context.",
+    "category": "Deprecated / Deprecated 3.3 / Events / Event Handler Attachment / Utilities"
+  },
+  {
+    "name": "jQuery.queue()",
+    "url": "https://api.jquery.com/jQuery.queue/",
+    "description": "Show or manipulate the queue of functions to be executed on the matched element.",
+    "category": "Data / Utilities"
+  },
+  {
+    "name": "jQuery.ready",
+    "url": "https://api.jquery.com/jQuery.ready/",
+    "description": "A Promise-like object (or “thenable”) that resolves when the document is ready.",
+    "category": "Core / Events / Document Loading / Properties / Properties of the Global jQuery Object"
+  },
+  {
+    "name": "jQuery.readyException()",
+    "url": "https://api.jquery.com/jQuery.readyException/",
+    "description": "Handles errors thrown synchronously in functions wrapped in jQuery().",
+    "category": "Core"
+  },
+  {
+    "name": "jQuery.removeData()",
+    "url": "https://api.jquery.com/jQuery.removeData/",
+    "description": "Remove a previously-stored piece of data.",
+    "category": "Data / Utilities"
+  },
+  {
+    "name": "jQuery.speed",
+    "url": "https://api.jquery.com/jQuery.speed/",
+    "description": "Creates an object containing a set of properties ready to be used in the definition of custom animations.",
+    "category": "Effects / Custom"
+  },
+  {
+    "name": "jQuery.support",
+    "url": "https://api.jquery.com/jQuery.support/",
+    "description": "A collection of properties that represent the presence of different browser features or bugs; intended for jQuery’s internal use.",
+    "category": "Deprecated / Deprecated 1.9 / Properties / Properties of the Global jQuery Object / Utilities"
+  },
+  {
+    "name": "jQuery.uniqueSort()",
+    "url": "https://api.jquery.com/jQuery.uniqueSort/",
+    "description": "Sorts an array or an array-like object of DOM elements, in place, with the duplicates removed. Note that this only works on arrays/array-likes of DOM elements, not strings or numbers.",
+    "category": "Utilities"
+  },
+  {
+    "name": "jQuery.when()",
+    "url": "https://api.jquery.com/jQuery.when/",
+    "description": "Provides a way to execute callback functions based on zero or more Thenable objects, usually Deferred objects that represent asynchronous events.",
+    "category": "Core / Deferred Object"
+  },
+  {
+    "name": "keydown event",
+    "url": "https://api.jquery.com/keydown/",
+    "description": "Bind an event handler to the “keydown” event, or trigger that event on an element.",
+    "category": "Events / Keyboard Events"
+  },
+  {
+    "name": ".keydown()",
+    "url": "https://api.jquery.com/keydown-shorthand/",
+    "description": "Bind an event handler to the “keydown” event, or trigger that event on an element.",
+    "category": "Deprecated / Deprecated 3.3 / Events / Keyboard Events"
+  },
+  {
+    "name": "keypress event",
+    "url": "https://api.jquery.com/keypress/",
+    "description": "Bind an event handler to the “keypress” event, or trigger that event on an element.",
+    "category": "Events / Keyboard Events"
+  },
+  {
+    "name": ".keypress()",
+    "url": "https://api.jquery.com/keypress-shorthand/",
+    "description": "Bind an event handler to the “keypress” event, or trigger that event on an element.",
+    "category": "Deprecated / Deprecated 3.3 / Events / Keyboard Events"
+  },
+  {
+    "name": "keyup event",
+    "url": "https://api.jquery.com/keyup/",
+    "description": "Bind an event handler to the “keyup” event, or trigger that event on an element.",
+    "category": "Events / Keyboard Events"
+  },
+  {
+    "name": ".keyup()",
+    "url": "https://api.jquery.com/keyup-shorthand/",
+    "description": "Bind an event handler to the “keyup” event, or trigger that event on an element.",
+    "category": "Deprecated / Deprecated 3.3 / Events / Keyboard Events"
+  },
+  {
+    "name": ":lang() Selector",
+    "url": "https://api.jquery.com/lang-selector/",
+    "description": "Selects all elements of the specified language.",
+    "category": "Selectors / Basic Filter"
+  },
+  {
+    "name": ".last()",
+    "url": "https://api.jquery.com/last/",
+    "description": "Reduce the set of matched elements to the final one in the set.",
+    "category": "Traversing / Filtering"
+  },
+  {
+    "name": ":last-child Selector",
+    "url": "https://api.jquery.com/last-child-selector/",
+    "description": "Selects all elements that are the last child of their parent.",
+    "category": "Selectors / Child Filter"
+  },
+  {
+    "name": ":last-of-type Selector",
+    "url": "https://api.jquery.com/last-of-type-selector/",
+    "description": "Selects all elements that are the last among siblings of the same element name.",
+    "category": "Selectors / Child Filter"
+  },
+  {
+    "name": ":last Selector",
+    "url": "https://api.jquery.com/last-selector/",
+    "description": "Selects the last matched element.",
+    "category": "Selectors / Basic Filter / Deprecated / Deprecated 3.4 / Selectors / jQuery Extensions"
+  },
+  {
+    "name": ".length",
+    "url": "https://api.jquery.com/length/",
+    "description": "The number of elements in the jQuery object.",
+    "category": "Properties / Properties of jQuery Object Instances"
+  },
+  {
+    "name": ".load()",
+    "url": "https://api.jquery.com/load/",
+    "description": "Load data from the server and place the returned HTML into the matched elements.",
+    "category": "Ajax / Shorthand Methods"
+  },
+  {
+    "name": "load event",
+    "url": "https://api.jquery.com/load-event/",
+    "description": "Bind an event handler to the “load” event, or trigger that event on an element.",
+    "category": "Events / Document Loading"
+  },
+  {
+    "name": ":lt() Selector",
+    "url": "https://api.jquery.com/lt-selector/",
+    "description": "Select all elements at an index less than index within the matched set.",
+    "category": "Selectors / Basic Filter / Deprecated / Deprecated 3.4 / Selectors / jQuery Extensions"
+  },
+  {
+    "name": ".map()",
+    "url": "https://api.jquery.com/map/",
+    "description": "Pass each element in the current matched set through a function, producing a new jQuery object containing the return values.",
+    "category": "Traversing / Filtering"
+  },
+  {
+    "name": "mousedown event",
+    "url": "https://api.jquery.com/mousedown/",
+    "description": "Bind an event handler to the “mousedown” event, or trigger that event on an element.",
+    "category": "Events / Mouse Events"
+  },
+  {
+    "name": ".mousedown()",
+    "url": "https://api.jquery.com/mousedown-shorthand/",
+    "description": "Bind an event handler to the “mousedown” event, or trigger that event on an element.",
+    "category": "Deprecated / Deprecated 3.3 / Events / Mouse Events"
+  },
+  {
+    "name": "mouseenter event",
+    "url": "https://api.jquery.com/mouseenter/",
+    "description": "Bind an event handler to be fired when the mouse enters an element, or trigger that handler on an element.",
+    "category": "Events / Mouse Events"
+  },
+  {
+    "name": ".mouseenter()",
+    "url": "https://api.jquery.com/mouseenter-shorthand/",
+    "description": "Bind an event handler to the “mouseenter” event, or trigger that event on an element.",
+    "category": "Deprecated / Deprecated 3.3 / Events / Mouse Events"
+  },
+  {
+    "name": "mouseleave event",
+    "url": "https://api.jquery.com/mouseleave/",
+    "description": "Bind an event handler to be fired when the mouse leaves an element, or trigger that handler on an element.",
+    "category": "Events / Mouse Events"
+  },
+  {
+    "name": ".mouseleave()",
+    "url": "https://api.jquery.com/mouseleave-shorthand/",
+    "description": "Bind an event handler to the “mouseleave” event, or trigger that event on an element.",
+    "category": "Deprecated / Deprecated 3.3 / Events / Mouse Events"
+  },
+  {
+    "name": "mousemove event",
+    "url": "https://api.jquery.com/mousemove/",
+    "description": "Bind an event handler to the “mousemove” event, or trigger that event on an element.",
+    "category": "Events / Mouse Events"
+  },
+  {
+    "name": ".mousemove()",
+    "url": "https://api.jquery.com/mousemove-shorthand/",
+    "description": "Bind an event handler to the “mousemove” event, or trigger that event on an element.",
+    "category": "Deprecated / Deprecated 3.3 / Events / Mouse Events"
+  },
+  {
+    "name": "mouseout event",
+    "url": "https://api.jquery.com/mouseout/",
+    "description": "Bind an event handler to the “mouseout” event, or trigger that event on an element.",
+    "category": "Events / Mouse Events"
+  },
+  {
+    "name": ".mouseout()",
+    "url": "https://api.jquery.com/mouseout-shorthand/",
+    "description": "Bind an event handler to the “mouseout” event, or trigger that event on an element.",
+    "category": "Deprecated / Deprecated 3.3 / Events / Mouse Events"
+  },
+  {
+    "name": "mouseover event",
+    "url": "https://api.jquery.com/mouseover/",
+    "description": "Bind an event handler to the “mouseover” event, or trigger that event on an element.",
+    "category": "Events / Mouse Events"
+  },
+  {
+    "name": ".mouseover()",
+    "url": "https://api.jquery.com/mouseover-shorthand/",
+    "description": "Bind an event handler to the “mouseover” event, or trigger that event on an element.",
+    "category": "Deprecated / Deprecated 3.3 / Events / Mouse Events"
+  },
+  {
+    "name": "mouseup event",
+    "url": "https://api.jquery.com/mouseup/",
+    "description": "Bind an event handler to the “mouseup” event, or trigger that event on an element.",
+    "category": "Events / Mouse Events"
+  },
+  {
+    "name": ".mouseup()",
+    "url": "https://api.jquery.com/mouseup-shorthand/",
+    "description": "Bind an event handler to the “mouseup” event, or trigger that event on an element.",
+    "category": "Deprecated / Deprecated 3.3 / Events / Mouse Events"
+  },
+  {
+    "name": "Multiple Attribute Selector [name=”value”][name2=”value2″]",
+    "url": "https://api.jquery.com/multiple-attribute-selector/",
+    "description": "Matches elements that match all of the specified attribute filters.",
+    "category": "Selectors / Attribute"
+  },
+  {
+    "name": "Multiple Selector (“selector1, selector2, selectorN”)",
+    "url": "https://api.jquery.com/multiple-selector/",
+    "description": "Selects the combined results of all the specified selectors.",
+    "category": "Selectors / Basic"
+  },
+  {
+    "name": ".next()",
+    "url": "https://api.jquery.com/next/",
+    "description": "Get the immediately following sibling of each element in the set of matched elements. If a selector is provided, it retrieves the next sibling only if it matches that selector.",
+    "category": "Traversing / Tree Traversal"
+  },
+  {
+    "name": "Next Adjacent Selector (“prev + next”)",
+    "url": "https://api.jquery.com/next-adjacent-selector/",
+    "description": "Selects all next elements matching “next” that are immediately preceded by a sibling “prev”.",
+    "category": "Selectors / Hierarchy"
+  },
+  {
+    "name": "Next Siblings Selector (“prev ~ siblings”)",
+    "url": "https://api.jquery.com/next-siblings-selector/",
+    "description": "Selects all sibling elements that follow after the “prev” element, have the same parent, and match the filtering “siblings” selector.",
+    "category": "Selectors / Hierarchy"
+  },
+  {
+    "name": ".nextAll()",
+    "url": "https://api.jquery.com/nextAll/",
+    "description": "Get all following siblings of each element in the set of matched elements, optionally filtered by a selector.",
+    "category": "Traversing / Tree Traversal"
+  },
+  {
+    "name": ".nextUntil()",
+    "url": "https://api.jquery.com/nextUntil/",
+    "description": "Get all following siblings of each element up to but not including the element matched by the selector, DOM node, or jQuery object passed.",
+    "category": "Traversing / Tree Traversal"
+  },
+  {
+    "name": ".not()",
+    "url": "https://api.jquery.com/not/",
+    "description": "Remove elements from the set of matched elements.",
+    "category": "Traversing / Filtering / Traversing / Miscellaneous Traversing"
+  },
+  {
+    "name": ":not() Selector",
+    "url": "https://api.jquery.com/not-selector/",
+    "description": "Selects all elements that do not match the given selector.",
+    "category": "Selectors / Basic Filter"
+  },
+  {
+    "name": ":nth-child() Selector",
+    "url": "https://api.jquery.com/nth-child-selector/",
+    "description": "Selects all elements that are the nth-child of their parent.",
+    "category": "Selectors / Child Filter"
+  },
+  {
+    "name": ":nth-last-child() Selector",
+    "url": "https://api.jquery.com/nth-last-child-selector/",
+    "description": "Selects all elements that are the nth-child of their parent, counting from the last element to the first.",
+    "category": "Selectors / Child Filter"
+  },
+  {
+    "name": ":nth-last-of-type() Selector",
+    "url": "https://api.jquery.com/nth-last-of-type-selector/",
+    "description": "Selects all the elements that are the nth-child of their parent in relation to siblings with the same element name, counting from the last element to the first.",
+    "category": "Selectors / Child Filter"
+  },
+  {
+    "name": ":nth-of-type() Selector",
+    "url": "https://api.jquery.com/nth-of-type-selector/",
+    "description": "Selects all elements that are the nth child of their parent in relation to siblings with the same element name.",
+    "category": "Selectors / Child Filter"
+  },
+  {
+    "name": ".odd()",
+    "url": "https://api.jquery.com/odd/",
+    "description": "Reduce the set of matched elements to the odd ones in the set, numbered from zero.",
+    "category": "Traversing / Filtering"
+  },
+  {
+    "name": ":odd Selector",
+    "url": "https://api.jquery.com/odd-selector/",
+    "description": "Selects odd elements, zero-indexed.  See also :even.",
+    "category": "Selectors / Basic Filter / Deprecated / Deprecated 3.4 / Selectors / jQuery Extensions"
+  },
+  {
+    "name": ".off()",
+    "url": "https://api.jquery.com/off/",
+    "description": "Remove an event handler.",
+    "category": "Events / Event Handler Attachment"
+  },
+  {
+    "name": ".offset()",
+    "url": "https://api.jquery.com/offset/",
+    "description": "Get the current coordinates of the first element, or set the coordinates of every element, in the set of matched elements, relative to the document.",
+    "category": "CSS / Offset / Manipulation / Style Properties"
+  },
+  {
+    "name": ".offsetParent()",
+    "url": "https://api.jquery.com/offsetParent/",
+    "description": "Get the closest ancestor element that is positioned.",
+    "category": "Offset / Traversing / Tree Traversal"
+  },
+  {
+    "name": ".on()",
+    "url": "https://api.jquery.com/on/",
+    "description": "Attach an event handler function for one or more events to the selected elements.",
+    "category": "Events / Event Handler Attachment"
+  },
+  {
+    "name": ".one()",
+    "url": "https://api.jquery.com/one/",
+    "description": "Attach a handler to an event for the elements. The handler is executed at most once per element per event type.",
+    "category": "Events / Event Handler Attachment"
+  },
+  {
+    "name": ":only-child Selector",
+    "url": "https://api.jquery.com/only-child-selector/",
+    "description": "Selects all elements that are the only child of their parent.",
+    "category": "Selectors / Child Filter"
+  },
+  {
+    "name": ":only-of-type Selector",
+    "url": "https://api.jquery.com/only-of-type-selector/",
+    "description": "Selects all elements that have no siblings with the same element name.",
+    "category": "Selectors / Child Filter"
+  },
+  {
+    "name": ".outerHeight()",
+    "url": "https://api.jquery.com/outerHeight/",
+    "description": "Get the current computed outer height (including padding, border, and optionally margin) for the first element in the set of matched elements or set the outer height of every matched element.",
+    "category": "CSS / Dimensions / Manipulation / Style Properties"
+  },
+  {
+    "name": ".outerWidth()",
+    "url": "https://api.jquery.com/outerWidth/",
+    "description": "Get the current computed outer width (including padding, border, and optionally margin) for the first element in the set of matched elements or set the outer width of every matched element.",
+    "category": "CSS / Dimensions / Manipulation / Style Properties"
+  },
+  {
+    "name": ".parent()",
+    "url": "https://api.jquery.com/parent/",
+    "description": "Get the parent of each element in the current set of matched elements, optionally filtered by a selector.",
+    "category": "Traversing / Tree Traversal"
+  },
+  {
+    "name": ":parent Selector",
+    "url": "https://api.jquery.com/parent-selector/",
+    "description": "Select all elements that have at least one child node (either an element or text).",
+    "category": "Selectors / Content Filter / Selectors / jQuery Extensions"
+  },
+  {
+    "name": ".parents()",
+    "url": "https://api.jquery.com/parents/",
+    "description": "Get the ancestors of each element in the current set of matched elements, optionally filtered by a selector.",
+    "category": "Traversing / Tree Traversal"
+  },
+  {
+    "name": ".parentsUntil()",
+    "url": "https://api.jquery.com/parentsUntil/",
+    "description": "Get the ancestors of each element in the current set of matched elements, up to but not including the element matched by the selector, DOM node, or jQuery object.",
+    "category": "Traversing / Tree Traversal"
+  },
+  {
+    "name": ":password Selector",
+    "url": "https://api.jquery.com/password-selector/",
+    "description": "Selects all elements of type password.",
+    "category": "Selectors / Form / Selectors / jQuery Extensions"
+  },
+  {
+    "name": ".position()",
+    "url": "https://api.jquery.com/position/",
+    "description": "Get the current coordinates of the first element in the set of matched elements, relative to the offset parent.",
+    "category": "CSS / Offset / Manipulation / Style Properties"
+  },
+  {
+    "name": ".prepend()",
+    "url": "https://api.jquery.com/prepend/",
+    "description": "Insert content, specified by the parameter, to the beginning of each element in the set of matched elements.",
+    "category": "Manipulation / DOM Insertion, Inside"
+  },
+  {
+    "name": ".prependTo()",
+    "url": "https://api.jquery.com/prependTo/",
+    "description": "Insert every element in the set of matched elements to the beginning of the target.",
+    "category": "Manipulation / DOM Insertion, Inside"
+  },
+  {
+    "name": ".prev()",
+    "url": "https://api.jquery.com/prev/",
+    "description": "Get the immediately preceding sibling of each element in the set of matched elements. If a selector is provided, it retrieves the previous sibling only if it matches that selector.",
+    "category": "Traversing / Tree Traversal"
+  },
+  {
+    "name": ".prevAll()",
+    "url": "https://api.jquery.com/prevAll/",
+    "description": "Get all preceding siblings of each element in the set of matched elements, optionally filtered by a selector, in the reverse document order.",
+    "category": "Traversing / Tree Traversal"
+  },
+  {
+    "name": ".prevUntil()",
+    "url": "https://api.jquery.com/prevUntil/",
+    "description": "Get all preceding siblings of each element up to but not including the element matched by the selector, DOM node, or jQuery object.",
+    "category": "Traversing / Tree Traversal"
+  },
+  {
+    "name": ".promise()",
+    "url": "https://api.jquery.com/promise/",
+    "description": "Return a Promise object to observe when all actions of a certain type bound to the collection, queued or not, have finished.",
+    "category": "Deferred Object"
+  },
+  {
+    "name": ".prop()",
+    "url": "https://api.jquery.com/prop/",
+    "description": "Get the value of a property for the first element in the set of matched elements or set one or more properties for every matched element.",
+    "category": "Attributes / Manipulation / General Attributes"
+  },
+  {
+    "name": ".pushStack()",
+    "url": "https://api.jquery.com/pushStack/",
+    "description": "Add a collection of DOM elements onto the jQuery stack.",
+    "category": "Internals"
+  },
+  {
+    "name": ".queue()",
+    "url": "https://api.jquery.com/queue/",
+    "description": "Show or manipulate the queue of functions to be executed on the matched elements.",
+    "category": "Effects / Custom / Data / Utilities"
+  },
+  {
+    "name": ":radio Selector",
+    "url": "https://api.jquery.com/radio-selector/",
+    "description": "Selects all  elements of type radio.",
+    "category": "Selectors / Form / Selectors / jQuery Extensions"
+  },
+  {
+    "name": ".ready()",
+    "url": "https://api.jquery.com/ready/",
+    "description": "Specify a function to execute when the DOM is fully loaded.",
+    "category": "Events / Document Loading"
+  },
+  {
+    "name": ".remove()",
+    "url": "https://api.jquery.com/remove/",
+    "description": "Remove the set of matched elements from the DOM.",
+    "category": "Manipulation / DOM Removal"
+  },
+  {
+    "name": ".removeAttr()",
+    "url": "https://api.jquery.com/removeAttr/",
+    "description": "Remove an attribute from each element in the set of matched elements.",
+    "category": "Attributes / Manipulation / General Attributes"
+  },
+  {
+    "name": ".removeClass()",
+    "url": "https://api.jquery.com/removeClass/",
+    "description": "Remove a single class, multiple classes, or all classes from each element in the set of matched elements.",
+    "category": "Attributes / Manipulation / Class Attribute / CSS"
+  },
+  {
+    "name": ".removeData()",
+    "url": "https://api.jquery.com/removeData/",
+    "description": "Remove a previously-stored piece of data.",
+    "category": "Data / Miscellaneous / Data Storage"
+  },
+  {
+    "name": ".removeProp()",
+    "url": "https://api.jquery.com/removeProp/",
+    "description": "Remove a property for the set of matched elements.",
+    "category": "Attributes / Manipulation / General Attributes"
+  },
+  {
+    "name": ".replaceAll()",
+    "url": "https://api.jquery.com/replaceAll/",
+    "description": "Replace each target element with the set of matched elements.",
+    "category": "Manipulation / DOM Replacement"
+  },
+  {
+    "name": ".replaceWith()",
+    "url": "https://api.jquery.com/replaceWith/",
+    "description": "Replace each element in the set of matched elements with the provided new content and return the set of elements that was removed.",
+    "category": "Manipulation / DOM Replacement"
+  },
+  {
+    "name": ":reset Selector",
+    "url": "https://api.jquery.com/reset-selector/",
+    "description": "Selects all elements of type reset.",
+    "category": "Selectors / Form / Selectors / jQuery Extensions"
+  },
+  {
+    "name": "resize event",
+    "url": "https://api.jquery.com/resize/",
+    "description": "Bind an event handler to the “resize” event, or trigger that event on an element.",
+    "category": "Events / Browser Events"
+  },
+  {
+    "name": ".resize()",
+    "url": "https://api.jquery.com/resize-shorthand/",
+    "description": "Bind an event handler to the “resize” event, or trigger that event on an element.",
+    "category": "Events / Browser Events / Deprecated / Deprecated 3.3"
+  },
+  {
+    "name": ":root Selector",
+    "url": "https://api.jquery.com/root-selector/",
+    "description": "Selects the element that is the root of the document.",
+    "category": "Selectors / Basic Filter"
+  },
+  {
+    "name": "scroll event",
+    "url": "https://api.jquery.com/scroll/",
+    "description": "Bind an event handler to the “scroll” event, or trigger that event on an element.",
+    "category": "Events / Browser Events"
+  },
+  {
+    "name": ".scroll()",
+    "url": "https://api.jquery.com/scroll-shorthand/",
+    "description": "Bind an event handler to the “scroll” event, or trigger that event on an element.",
+    "category": "Events / Browser Events / Deprecated / Deprecated 3.3"
+  },
+  {
+    "name": ".scrollLeft()",
+    "url": "https://api.jquery.com/scrollLeft/",
+    "description": "Get the current horizontal position of the scroll bar for the first element in the set of matched elements or set the horizontal position of the scroll bar for every matched element.",
+    "category": "CSS / Offset / Manipulation / Style Properties"
+  },
+  {
+    "name": ".scrollTop()",
+    "url": "https://api.jquery.com/scrollTop/",
+    "description": "Get the current vertical position of the scroll bar for the first element in the set of matched elements or set the vertical position of the scroll bar for every matched element.",
+    "category": "CSS / Offset / Manipulation / Style Properties"
+  },
+  {
+    "name": "select event",
+    "url": "https://api.jquery.com/select/",
+    "description": "Bind an event handler to the “select” event, or trigger that event on an element.",
+    "category": "Events / Form Events / Forms"
+  },
+  {
+    "name": ".select()",
+    "url": "https://api.jquery.com/select-shorthand/",
+    "description": "Bind an event handler to the “select” event, or trigger that event on an element.",
+    "category": "Deprecated / Deprecated 3.3 / Events / Form Events"
+  },
+  {
+    "name": ":selected Selector",
+    "url": "https://api.jquery.com/selected-selector/",
+    "description": "Selects all elements that are selected.",
+    "category": "Selectors / Form / Selectors / jQuery Extensions"
+  },
+  {
+    "name": ".serialize()",
+    "url": "https://api.jquery.com/serialize/",
+    "description": "Encode a set of form elements as a string for submission.",
+    "category": "Forms / Ajax / Helper Functions"
+  },
+  {
+    "name": ".serializeArray()",
+    "url": "https://api.jquery.com/serializeArray/",
+    "description": "Encode a set of form elements as an array of names and values.",
+    "category": "Forms / Ajax / Helper Functions"
+  },
+  {
+    "name": ".show()",
+    "url": "https://api.jquery.com/show/",
+    "description": "Display the matched elements.",
+    "category": "Effects / Basics"
+  },
+  {
+    "name": ".siblings()",
+    "url": "https://api.jquery.com/siblings/",
+    "description": "Get the siblings of each element in the set of matched elements, optionally filtered by a selector.",
+    "category": "Traversing / Tree Traversal"
+  },
+  {
+    "name": ".slice()",
+    "url": "https://api.jquery.com/slice/",
+    "description": "Reduce the set of matched elements to a subset specified by a range of indices.",
+    "category": "Traversing / Filtering"
+  },
+  {
+    "name": ".slideDown()",
+    "url": "https://api.jquery.com/slideDown/",
+    "description": "Display the matched elements with a sliding motion.",
+    "category": "Effects / Sliding"
+  },
+  {
+    "name": ".slideToggle()",
+    "url": "https://api.jquery.com/slideToggle/",
+    "description": "Display or hide the matched elements with a sliding motion.",
+    "category": "Effects / Sliding"
+  },
+  {
+    "name": ".slideUp()",
+    "url": "https://api.jquery.com/slideUp/",
+    "description": "Hide the matched elements with a sliding motion.",
+    "category": "Effects / Sliding"
+  },
+  {
+    "name": ".stop()",
+    "url": "https://api.jquery.com/stop/",
+    "description": "Stop the currently-running animation on the matched elements.",
+    "category": "Effects / Custom"
+  },
+  {
+    "name": "submit event",
+    "url": "https://api.jquery.com/submit/",
+    "description": "Bind an event handler to the “submit” event, or trigger that event on an element.",
+    "category": "Events / Form Events / Forms"
+  },
+  {
+    "name": ":submit Selector",
+    "url": "https://api.jquery.com/submit-selector/",
+    "description": "Selects all elements of type submit.",
+    "category": "Selectors / Form / Selectors / jQuery Extensions"
+  },
+  {
+    "name": ".submit()",
+    "url": "https://api.jquery.com/submit-shorthand/",
+    "description": "Bind an event handler to the “submit” event, or trigger that event on an element.",
+    "category": "Deprecated / Deprecated 3.3 / Events / Form Events"
+  },
+  {
+    "name": ":target Selector",
+    "url": "https://api.jquery.com/target-selector/",
+    "description": "Selects the target element indicated by the fragment identifier of the document’s URI.",
+    "category": "Selectors / Basic Filter"
+  },
+  {
+    "name": ".text()",
+    "url": "https://api.jquery.com/text/",
+    "description": "Get the combined text contents of each element in the set of matched elements, including their descendants, or set the text contents of the matched elements.",
+    "category": "Manipulation / DOM Insertion, Inside"
+  },
+  {
+    "name": ":text Selector",
+    "url": "https://api.jquery.com/text-selector/",
+    "description": "Selects all input elements of type text.",
+    "category": "Selectors / Form / Selectors / jQuery Extensions"
+  },
+  {
+    "name": ".toArray()",
+    "url": "https://api.jquery.com/toArray/",
+    "description": "Retrieve all the elements contained in the jQuery set, as an array.",
+    "category": "Miscellaneous / DOM Element Methods"
+  },
+  {
+    "name": ".toggle()",
+    "url": "https://api.jquery.com/toggle/",
+    "description": "Display or hide the matched elements.",
+    "category": "Effects / Basics"
+  },
+  {
+    "name": ".toggleClass()",
+    "url": "https://api.jquery.com/toggleClass/",
+    "description": "Add or remove one or more classes from each element in the set of matched elements, depending on either the class’s presence or the value of the state argument.",
+    "category": "Attributes / Manipulation / Class Attribute / CSS"
+  },
+  {
+    "name": ".trigger()",
+    "url": "https://api.jquery.com/trigger/",
+    "description": "Execute all handlers and behaviors attached to the matched elements for the given event type.",
+    "category": "Events / Event Handler Attachment"
+  },
+  {
+    "name": ".triggerHandler()",
+    "url": "https://api.jquery.com/triggerHandler/",
+    "description": "Execute all handlers attached to an element for an event.",
+    "category": "Events / Event Handler Attachment"
+  },
+  {
+    "name": "Types",
+    "url": "https://api.jquery.com/Types/",
+    "description": "This page documents data types appearing in jQuery function signatures, whether defined by JavaScript itself or further restricted by jQuery. Unless explicitly stated otherwise, jQuery functions require primitive values where applicable, and do not accept their Object-wrapped forms. If you want to study these concepts in depth, take a look at MDN. You should be … Continue reading →",
+    "category": "Autres"
+  },
+  {
+    "name": ".unbind()",
+    "url": "https://api.jquery.com/unbind/",
+    "description": "Remove a previously-attached event handler from the elements.",
+    "category": "Deprecated / Deprecated 3.0 / Events / Event Handler Attachment"
+  },
+  {
+    "name": ".undelegate()",
+    "url": "https://api.jquery.com/undelegate/",
+    "description": "Remove a handler from the event for all elements which match the current selector, based upon a specific set of root elements.",
+    "category": "Deprecated / Deprecated 3.0 / Events / Event Handler Attachment"
+  },
+  {
+    "name": ".uniqueSort()",
+    "url": "https://api.jquery.com/uniqueSort/",
+    "description": "Sorts a jQuery object of DOM elements, in place, with the duplicates removed. Note that this only works on jQuery objects consisting of DOM elements, not strings or numbers.",
+    "category": "Utilities"
+  },
+  {
+    "name": "unload event",
+    "url": "https://api.jquery.com/unload/",
+    "description": "Bind an event handler to the “unload” event, or trigger that event on an element.",
+    "category": "Events / Document Loading"
+  },
+  {
+    "name": ".unwrap()",
+    "url": "https://api.jquery.com/unwrap/",
+    "description": "Remove the parents of the set of matched elements from the DOM, leaving the matched elements in their place.",
+    "category": "Manipulation / DOM Insertion, Around / Manipulation / DOM Removal"
+  },
+  {
+    "name": ".val()",
+    "url": "https://api.jquery.com/val/",
+    "description": "Get the current value of the first element in the set of matched elements or set the value of every matched element.",
+    "category": "Attributes / Forms / Manipulation / General Attributes"
+  },
+  {
+    "name": ":visible Selector",
+    "url": "https://api.jquery.com/visible-selector/",
+    "description": "Selects all elements that are visible.",
+    "category": "Selectors / jQuery Extensions / Selectors / Visibility Filter"
+  },
+  {
+    "name": ".width()",
+    "url": "https://api.jquery.com/width/",
+    "description": "Get the current computed width for the first element in the set of matched elements or set the width of every matched element.",
+    "category": "CSS / Dimensions / Manipulation / Style Properties"
+  },
+  {
+    "name": ".wrap()",
+    "url": "https://api.jquery.com/wrap/",
+    "description": "Wrap an HTML structure around each element in the set of matched elements.",
+    "category": "Manipulation / DOM Insertion, Around"
+  },
+  {
+    "name": ".wrapAll()",
+    "url": "https://api.jquery.com/wrapAll/",
+    "description": "Wrap an HTML structure around all elements in the set of matched elements.",
+    "category": "Manipulation / DOM Insertion, Around"
+  },
+  {
+    "name": ".wrapInner()",
+    "url": "https://api.jquery.com/wrapInner/",
+    "description": "Wrap an HTML structure around the content of each element in the set of matched elements.",
+    "category": "Manipulation / DOM Insertion, Around"
+  }
+]
