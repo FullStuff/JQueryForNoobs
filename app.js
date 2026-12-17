@@ -528,10 +528,369 @@ function renderList(search = "") {
   $("#api-list").html(items);
 }
 
+const selectorExplanations = {
+  "*": "Sélectionne chaque élément HTML du document. La sélection inclut les conteneurs et leurs descendants, pas seulement les éléments visibles.",
+  ".class": "Sélectionne tous les éléments portant la classe indiquée ; un élément peut avoir d’autres classes en plus.",
+  "element": "Sélectionne toutes les balises du type demandé, par exemple `p` pour les paragraphes.",
+  "#id": "Sélectionne l’élément qui porte cet identifiant. Un identifiant devrait être unique dans la page.",
+  "[name]": "Sélectionne les éléments qui possèdent cet attribut, quelle que soit sa valeur.",
+  "attribute-prefix": "Sélectionne les éléments dont l’attribut vaut exactement la valeur donnée ou commence par cette valeur suivie d’un tiret. Par exemple, `fr` correspond à `fr` et `fr-CA`, mais pas à `français`.",
+  "attribute-contains": "Sélectionne les éléments dont la valeur de l’attribut contient la suite de caractères demandée, même au milieu d’un mot.",
+  "attribute-word": "Sélectionne les éléments dont l’attribut contient le mot demandé, séparé des autres valeurs par des espaces.",
+  "attribute-ends": "Sélectionne les éléments dont la valeur de l’attribut se termine exactement par la chaîne demandée ; la comparaison respecte la casse.",
+  "attribute-equals": "Sélectionne les éléments dont la valeur entière de l’attribut est égale à la valeur indiquée.",
+  "attribute-not-equals": "Sélectionne les éléments dont l’attribut a une autre valeur, mais aussi ceux qui ne possèdent pas cet attribut. Ce comportement est plus large qu’une simple négation de `[name=value]`.",
+  "attribute-starts": "Sélectionne les éléments dont la valeur de l’attribut commence exactement par la chaîne demandée.",
+  ":animated": "Sélectionne les éléments sur lesquels une animation jQuery est en cours au moment de la recherche. Une animation CSS seule n’est pas détectée.",
+  ":button": "Sélectionne les balises `<button>` ainsi que les champs `<input type=\"button\">`.",
+  ":checkbox": "Sélectionne les champs `<input type=\"checkbox\">`, qu’ils soient cochés ou non.",
+  ":checked": "Sélectionne les cases à cocher cochées et les options `<option>` sélectionnées. Il ne cible pas les boutons radio non cochés.",
+  ":contains()": "Sélectionne les éléments dont le texte, y compris celui de leurs descendants, contient la chaîne indiquée. La recherche respecte la casse.",
+  ":disabled": "Sélectionne les contrôles de formulaire désactivés, par exemple ceux qui portent l’attribut `disabled`.",
+  ":empty": "Sélectionne les éléments qui n’ont aucun enfant : ni balise, ni texte, ni commentaire. Un espace entre les balises suffit donc à les rendre non vides.",
+  ":enabled": "Sélectionne les contrôles de formulaire activés, c’est-à-dire ceux qui ne sont pas désactivés.",
+  ":eq()": "Dans la sélection produite jusque-là, prend l’élément à l’index donné. L’index commence à zéro : `:eq(1)` désigne le deuxième élément.",
+  ":even": "Parmi les résultats précédents, sélectionne les positions paires en comptant à partir de zéro : 0, 2, 4… Le premier résultat est donc inclus.",
+  ":file": "Sélectionne les champs `<input type=\"file\">` utilisés pour choisir un fichier.",
+  ":first": "Ne conserve que le premier élément de la sélection courante. Il s’agit du premier résultat, pas nécessairement du premier enfant dans le DOM.",
+  ":first-child": "Sélectionne les éléments qui sont le premier enfant de leur parent, quel que soit leur type de balise.",
+  ":first-of-type": "Sélectionne le premier enfant de chaque parent ayant le même nom de balise. Un `<p>` peut donc être premier de son type même si un `<h2>` le précède.",
+  ":focus": "Sélectionne l’élément qui a actuellement le focus clavier, par exemple le champ dans lequel l’utilisateur peut saisir du texte.",
+  ":gt()": "Dans la sélection courante, conserve les éléments dont l’index est supérieur à la valeur donnée. `:gt(0)` écarte le premier résultat et garde les suivants.",
+  ":has()": "Sélectionne les éléments qui possèdent au moins un descendant correspondant au sélecteur intérieur. Ici, c’est le parent qui est retourné, pas son descendant.",
+  ":header": "Sélectionne les titres HTML de `<h1>` à `<h6>`, quel que soit leur niveau.",
+  ":hidden": "Sélectionne les éléments que jQuery considère masqués, notamment ceux avec `display: none`, sans dimensions, ou les champs `type=hidden`. Un élément avec `visibility: hidden` ou `opacity: 0` reste généralement considéré comme visible par jQuery s’il occupe de l’espace.",
+  ":image": "Sélectionne les champs `<input type=\"image\">`, utilisés comme boutons d’envoi illustrés.",
+  ":input": "Sélectionne les contrôles de formulaire (`input`, `select`, `textarea` et `button`). Contrairement à un sélecteur CSS de balise, il regroupe plusieurs types d’éléments.",
+  ":lang()": "Sélectionne les éléments dont la langue déclarée correspond au code fourni, ou qui héritent de cette langue depuis un ancêtre.",
+  ":last": "Ne conserve que le dernier élément de la sélection courante.",
+  ":last-child": "Sélectionne les éléments qui sont le dernier enfant de leur parent, quel que soit leur type de balise.",
+  ":last-of-type": "Sélectionne le dernier enfant de chaque parent ayant le même nom de balise.",
+  ":lt()": "Dans la sélection courante, conserve les éléments dont l’index est inférieur à la valeur donnée. `:lt(2)` garde les index 0 et 1.",
+  ":not()": "Sélectionne les éléments qui ne correspondent pas au sélecteur intérieur. On peut ainsi exclure une classe ou un type précis d’une sélection plus large.",
+  ":nth-child()": "Sélectionne un enfant selon sa position parmi tous les enfants de son parent. La numérotation commence à 1 et accepte aussi des formules comme `2n+1`.",
+  ":nth-last-child()": "Comme `:nth-child()`, mais la position est comptée depuis le dernier enfant vers le premier.",
+  ":nth-last-of-type()": "Compte depuis la fin, en ne considérant que les frères de même type de balise.",
+  ":nth-of-type()": "Sélectionne une position parmi les frères qui ont le même type de balise ; les autres types de balises ne comptent pas.",
+  ":odd": "Parmi les résultats précédents, sélectionne les positions impaires en comptant à partir de zéro : 1, 3, 5… Le deuxième résultat est donc le premier inclus.",
+  ":only-child": "Sélectionne un élément qui est l’unique enfant de son parent, tous types de balises confondus.",
+  ":only-of-type": "Sélectionne un élément qui est le seul enfant de son parent portant ce nom de balise ; d’autres types de balises peuvent être présents.",
+  ":parent": "Sélectionne les éléments qui ont au moins un enfant, y compris un simple nœud de texte. C’est l’inverse pratique de `:empty`.",
+  ":password": "Sélectionne les champs `<input type=\"password\">`.",
+  ":radio": "Sélectionne les champs `<input type=\"radio\">`.",
+  ":reset": "Sélectionne les contrôles qui réinitialisent un formulaire : `<input type=\"reset\">` et `<button type=\"reset\">`.",
+  ":root": "Sélectionne l’élément racine du document, généralement `<html>` dans une page HTML.",
+  ":selected": "Sélectionne les options `<option>` choisies dans une liste `<select>`. Pour les cases cochées et options, `:checked` est plus général.",
+  ":submit": "Sélectionne les contrôles qui soumettent un formulaire : champs `type=\"submit\"` et boutons de soumission.",
+  ":target": "Sélectionne l’élément dont l’identifiant correspond au fragment de l’URL, par exemple `#details` dans `page.html#details`.",
+  ":text": "Sélectionne les champs `<input type=\"text\">`. Ce sélecteur jQuery exclut les autres types d’`input`.",
+  ":visible": "Sélectionne les éléments qui occupent de l’espace selon jQuery. Ils peuvent tout de même avoir `visibility: hidden` ou `opacity: 0` : ce sélecteur ne vérifie pas s’ils sont perceptibles à l’œil ni s’ils sont dans la zone actuellement affichée."
+};
+
+const relationshipSelectorExplanations = {
+  "Child Selector": "Le signe `>` limite la recherche aux enfants directs. Un descendant plus profond ne correspond pas.",
+  "Descendant Selector": "L’espace entre les deux sélecteurs recherche à n’importe quelle profondeur dans le sous-arbre de l’ancêtre.",
+  "Next Adjacent Selector": "Le signe `+` cible le frère immédiatement après le premier élément ; un élément intermédiaire empêche la correspondance.",
+  "Next Siblings Selector": "Le signe `~` cible tous les frères suivants qui correspondent, même s’ils ne sont pas immédiatement voisins.",
+  "Multiple Selector": "La virgule réunit plusieurs sélecteurs en une seule sélection. Un élément qui correspond à plusieurs parties n’est retourné qu’une fois."
+};
+
+const apiExplanations = {
+  ".add()": "Ajoute des éléments DOM ou une autre sélection jQuery aux résultats actuels et renvoie une nouvelle sélection combinée.",
+  ".addBack()": "Réunit la sélection actuelle avec la sélection précédente conservée par une opération de parcours ; un sélecteur optionnel peut filtrer les éléments réajoutés.",
+  ".after()": "Insère le contenu fourni comme frère après chaque élément ciblé. Contrairement à `.append()`, l’élément ajouté n’est pas placé à l’intérieur de la cible.",
+  ".appendTo()": "Déplace ou insère les éléments sélectionnés à la fin de chaque cible. À la différence de `.append()`, la sélection à déplacer est l’objet de départ.",
+  ".before()": "Insère le contenu fourni comme frère avant chaque élément ciblé, sans l’ajouter à l’intérieur de celui-ci.",
+  ".animate()": "Anime des propriétés CSS numériques vers les valeurs demandées. La durée, l’accélération et les fonctions de fin peuvent être précisées ; les propriétés non animables sont ignorées.",
+  ".clearQueue()": "Retire de la file d’animation les fonctions qui n’ont pas encore commencé. L’animation en cours continue ; utilisez `.stop()` pour l’interrompre.",
+  ".delay()": "Ajoute une attente à la file d’animations de la sélection. Elle retarde les étapes suivantes sans bloquer le navigateur.",
+  ".dequeue()": "Démarre l’étape suivante de la file nommée pour les éléments sélectionnés. C’est surtout utile pour faire avancer une file personnalisée.",
+  ".detach()": "Retire les éléments du document tout en conservant leurs données jQuery et leurs gestionnaires d’événements, afin de pouvoir les réinsérer ensuite.",
+  ".each()": "Appelle une fonction pour chaque élément de la sélection. Dans le rappel, `this` désigne l’élément DOM courant ; retourner `false` arrête la boucle.",
+  ".empty()": "Supprime tous les enfants des éléments ciblés, mais garde ces éléments eux-mêmes dans le document.",
+  ".end()": "Revient à la sélection précédente dans la chaîne jQuery, par exemple après `.find()` ou `.filter()`.",
+  ".eq()": "Réduit la sélection à l’élément situé à l’index indiqué, avec une numérotation à partir de zéro. Un index négatif compte depuis la fin.",
+  ".even()": "Garde les éléments aux index pairs de la sélection, en commençant à zéro : le premier, le troisième, etc.",
+  ".filter()": "Conserve uniquement les éléments de la sélection qui correspondent au sélecteur ou à la fonction fournie.",
+  ".find()": "Recherche les descendants qui correspondent au sélecteur ; l’élément de départ lui-même n’est jamais inclus.",
+  ".finish()": "Arrête les animations en cours et termine immédiatement les animations restantes dans la file, en exécutant leurs états finaux.",
+  ".first()": "Renvoie une sélection contenant uniquement le premier élément de la sélection courante.",
+  ".get()": "Renvoie l’élément DOM natif à l’index demandé, ou un tableau d’éléments natifs sans argument. Le résultat n’est plus un objet jQuery.",
+  ".has()": "Garde les éléments qui contiennent au moins un descendant correspondant. Il renvoie les parents correspondants, contrairement à `.find()` qui renvoie les descendants.",
+  ".index()": "Calcule une position à partir de zéro : sans argument, parmi les frères ; avec un élément, dans la sélection ; avec un sélecteur, dans les éléments correspondants du document.",
+  ".insertAfter()": "Insère les éléments de départ après chaque cible indiquée et renvoie les éléments déplacés, ce qui facilite le chaînage à partir du contenu.",
+  ".insertBefore()": "Insère les éléments de départ avant chaque cible indiquée et renvoie les éléments déplacés.",
+  ".is()": "Renvoie `true` si au moins un élément de la sélection correspond au sélecteur ou au test fourni. La méthode répond à une question, elle ne renvoie pas une sélection filtrée.",
+  ".last()": "Renvoie une sélection contenant uniquement le dernier élément de la sélection courante.",
+  ".map()": "Transforme chaque élément avec une fonction de rappel et renvoie les valeurs produites dans une nouvelle sélection jQuery ; les résultats `null` sont écartés.",
+  ".next()": "Récupère le frère immédiatement suivant de chaque élément, éventuellement seulement s’il correspond au sélecteur fourni.",
+  ".nextAll()": "Récupère tous les frères qui suivent chaque élément ; un sélecteur optionnel filtre ces résultats.",
+  ".nextUntil()": "Récupère les frères suivants jusqu’à l’élément limite, sans inclure cette limite. On peut aussi filtrer les frères recueillis.",
+  ".not()": "Retire de la sélection les éléments qui correspondent au sélecteur donné ; c’est le complément de `.filter()`.",
+  ".odd()": "Garde les éléments aux index impairs de la sélection, en commençant à zéro : le deuxième, le quatrième, etc.",
+  ".offsetParent()": "Trouve l’ancêtre le plus proche qui sert de référence au positionnement CSS de l’élément.",
+  ".off()": "Détache les gestionnaires ajoutés avec `.on()`. On peut préciser l’événement, le sélecteur de délégation et la fonction pour ne retirer qu’un gestionnaire précis.",
+  ".on()": "Associe une fonction à un ou plusieurs événements. Avec un sélecteur en deuxième argument, le gestionnaire est délégué aux descendants correspondants, y compris ceux ajoutés plus tard.",
+  ".one()": "Associe un gestionnaire qui se désactive après sa première exécution pour chaque élément et chaque type d’événement.",
+  ".parents()": "Renvoie tous les ancêtres de chaque élément, du parent vers la racine ; un sélecteur optionnel filtre la liste.",
+  ".parentsUntil()": "Remonte les ancêtres jusqu’à l’élément limite sans inclure celui-ci, avec possibilité de filtrer les résultats.",
+  ".position()": "Lit la position de l’élément par rapport à son parent de positionnement. Contrairement à `.offset()`, le résultat n’est pas relatif au document.",
+  ".prepend()": "Insère le contenu au début de chaque élément ciblé, à l’intérieur de celui-ci.",
+  ".prependTo()": "Insère les éléments sélectionnés au début de chaque cible ; la sélection de départ indique le contenu à déplacer.",
+  ".prev()": "Récupère le frère immédiatement précédent de chaque élément, éventuellement filtré par un sélecteur.",
+  ".prevAll()": "Récupère tous les frères précédents. L’ordre renvoyé suit l’ordre inverse du document.",
+  ".prevUntil()": "Récupère les frères précédents jusqu’à l’élément limite, sans inclure celui-ci.",
+  ".promise()": "Crée une promesse jQuery résolue lorsque les files d’animations concernées ont terminé leur travail sur la sélection.",
+  ".queue()": "Consulte ou modifie la file de fonctions d’un élément, souvent la file `fx` utilisée par les animations jQuery.",
+  ".siblings()": "Récupère les autres éléments qui partagent le même parent ; l’élément de départ lui-même est exclu.",
+  ".slice()": "Renvoie une portion de la sélection selon des index de début et de fin, comme `Array.prototype.slice()`.",
+  ".stop()": "Arrête l’animation en cours. Les options permettent aussi de vider la file ou de terminer immédiatement l’animation à son état final.",
+  ".toArray()": "Convertit la sélection en tableau d’éléments DOM natifs, ce qui permet d’utiliser directement les méthodes JavaScript de tableau.",
+  ".trigger()": "Déclenche l’événement indiqué sur chaque élément et exécute ses gestionnaires jQuery ainsi que les comportements associés.",
+  ".triggerHandler()": "Déclenche les gestionnaires jQuery uniquement sur le premier élément, sans remonter l’événement dans le DOM ni lancer son comportement natif.",
+  ".uniqueSort()": "Trie les éléments DOM dans l’ordre du document et supprime les doublons de la sélection.",
+  ".unwrap()": "Retire le parent de chaque élément sélectionné tout en laissant les éléments et leur contenu en place.",
+  ".wrap()": "Place chaque élément sélectionné dans sa propre copie de la structure HTML fournie.",
+  ".wrapAll()": "Place toute la sélection dans une seule structure HTML, au lieu de créer un conteneur par élément.",
+  ".wrapInner()": "Place le contenu de chaque élément dans la structure fournie, sans envelopper l’élément extérieur lui-même.",
+  ".fadeIn()": "Affiche progressivement les éléments en faisant varier leur opacité ; un élément masqué redevient visible.",
+  ".fadeOut()": "Fait disparaître progressivement les éléments en réduisant leur opacité, puis les masque à la fin.",
+  ".fadeTo()": "Anime l’opacité des éléments jusqu’à une valeur donnée sans les masquer automatiquement lorsque cette valeur atteint zéro.",
+  ".fadeToggle()": "Inverse l’état visible ou masqué avec un fondu, en choisissant automatiquement le sens selon l’état actuel.",
+  ".hide()": "Masque les éléments en modifiant leur affichage ; une durée optionnelle permet d’animer la disparition.",
+  ".show()": "Rend visibles les éléments masqués ; une durée optionnelle permet d’animer leur apparition.",
+  ".slideDown()": "Affiche les éléments masqués avec une animation de hauteur vers le bas.",
+  ".slideUp()": "Masque les éléments avec une animation de hauteur vers le haut.",
+  ".slideToggle()": "Affiche ou masque les éléments avec une animation verticale, selon leur état actuel.",
+  ".toggle()": "Inverse l’affichage des éléments. Un argument booléen peut imposer explicitement l’état visible ou masqué.",
+  ".load()": "Effectue une requête HTTP pour récupérer du contenu et l’insère dans les éléments ciblés ; un sélecteur peut extraire une partie du HTML reçu.",
+  ".serialize()": "Encode les champs de formulaire admissibles en chaîne de requête `clé=valeur`, prête à être envoyée avec une requête HTTP.",
+  ".serializeArray()": "Renvoie les champs de formulaire sous forme de tableau d’objets `{ name, value }`, plutôt qu’en chaîne encodée.",
+  ".scrollLeft()": "Lit ou règle le défilement horizontal d’un élément.",
+  ".scrollTop()": "Lit ou règle le défilement vertical d’un élément.",
+  ".outerHeight()": "Lit ou règle la hauteur en incluant le remplissage et les bordures ; un argument permet aussi d’inclure les marges.",
+  ".outerWidth()": "Lit ou règle la largeur en incluant le remplissage et les bordures ; un argument permet aussi d’inclure les marges.",
+  ".innerHeight()": "Lit ou règle la hauteur intérieure, remplissage compris mais bordures et marges exclues.",
+  ".innerWidth()": "Lit ou règle la largeur intérieure, remplissage compris mais bordures et marges exclues.",
+  ".width()": "Lit la largeur calculée du contenu du premier élément ou règle cette largeur pour tous les éléments sélectionnés, sans compter remplissage et bordures.",
+  ".height()": "Lit la hauteur calculée du contenu du premier élément ou règle cette hauteur pour tous les éléments sélectionnés, sans compter remplissage et bordures.",
+  ".offset()": "Lit la position d’un élément par rapport au coin supérieur gauche du document, ou la règle. Elle ne dépend pas du parent de positionnement.",
+  ".data()": "Lit ou enregistre une donnée associée à un élément dans le cache jQuery, sans créer ni modifier un attribut `data-*` dans le HTML.",
+  ".removeData()": "Efface une donnée du cache jQuery pour les éléments ciblés ; cela ne supprime pas l’attribut HTML `data-*` correspondant.",
+  ".removeProp()": "Supprime une propriété JavaScript ajoutée à un élément. Pour un attribut HTML comme `disabled`, utilisez plutôt `.removeAttr()`.",
+  ".val()": "Lit la valeur du premier champ ou définit la valeur de tous les champs ciblés. La méthode convient aux champs texte, listes, cases et groupes de choix.",
+  ".replaceAll()": "Remplace chaque élément cible par les éléments de la sélection de départ ; contrairement à `.replaceWith()`, l’appel commence par le nouveau contenu.",
+  ".replaceWith()": "Remplace chaque élément sélectionné par le contenu fourni et renvoie les éléments retirés.",
+  ".text()": "Lit le texte combiné des éléments et de leurs descendants, ou remplace leur contenu par du texte. Les chaînes fournies sont traitées comme du texte, pas comme du HTML.",
+  ".html()": "Lit ou remplace le balisage intérieur du premier élément. La valeur fournie est interprétée comme du HTML.",
+  ".clone()": "Crée une copie des éléments sélectionnés. Les gestionnaires et données jQuery ne sont copiés que si l’option correspondante est activée.",
+  ".remove()": "Retire les éléments du document et efface les données jQuery ainsi que les gestionnaires qui leur sont associés.",
+  ".removeAttr()": "Retire l’attribut HTML nommé de chaque élément ; contrairement à `.removeProp()`, cette méthode agit sur le balisage.",
+  ".removeClass()": "Retire les classes indiquées, ou toutes les classes si aucun nom n’est passé, sans supprimer les autres attributs de l’élément.",
+  ".hasClass()": "Renvoie `true` si au moins un élément de la sélection porte la classe indiquée.",
+  ".toggleClass()": "Ajoute la classe si elle manque et la retire si elle est présente. Un booléen permet de forcer l’ajout ou le retrait.",
+  ".attr()": "Lit un attribut HTML sur le premier élément ou définit un ou plusieurs attributs sur toute la sélection. Pour l’état courant comme `checked`, préférez souvent `.prop()`.",
+  ".prop()": "Lit ou définit une propriété DOM, par exemple l’état actuel `checked` ou `disabled`. Elle décrit l’état de l’objet en mémoire, qui peut différer de l’attribut initial.",
+  ".css()": "Lit une valeur CSS calculée sur le premier élément ou définit une ou plusieurs propriétés sur la sélection. Les noms CSS en tirets peuvent être écrits en camelCase.",
+  ".bind()": "Ancienne façon d’associer un gestionnaire directement aux éléments. Cette méthode est obsolète ; utilisez `.on()`.",
+  ".delegate()": "Ancienne forme de gestion déléguée des événements. Elle est obsolète ; `.on()` avec un sélecteur remplit le même rôle.",
+  ".undelegate()": "Ancienne façon de retirer des gestionnaires délégués. Elle est obsolète ; utilisez `.off()` avec les mêmes paramètres que `.on()`.",
+  ".unbind()": "Ancienne façon de retirer des gestionnaires attachés directement. Elle est obsolète ; utilisez `.off()`.",
+  ".hover()": "Associe un rappel à l’entrée du pointeur et un autre à sa sortie. Pour un contrôle plus explicite, utilisez `.on()` avec `mouseenter` et `mouseleave`.",
+  ".ready()": "Exécute le rappel lorsque le DOM est prêt à être manipulé ; les images et autres ressources peuvent encore être en cours de chargement.",
+  "jQuery.ajax()": "Envoie une requête HTTP avec des options détaillées (méthode, URL, données, type de réponse) et renvoie un objet jqXHR pour suivre succès et échec.",
+  "jQuery.ajaxPrefilter()": "Enregistre une fonction exécutée avant les requêtes Ajax correspondantes pour examiner ou ajuster leurs options et en-têtes avant leur envoi.",
+  "jQuery.ajaxSetup()": "Définit des options Ajax par défaut. Comme ces réglages touchent toutes les requêtes de la page, configurez plutôt les options dans chaque appel lorsque c’est possible.",
+  "jQuery.ajaxTransport()": "Enregistre un transport personnalisé pour envoyer et recevoir une requête Ajax quand le transport standard ne convient pas ; c’est une API d’extension avancée.",
+  "jQuery.get()": "Envoie une requête HTTP GET, généralement pour lire des données. Pour configurer une requête plus finement, utilisez `$.ajax()`.",
+  "jQuery.post()": "Envoie une requête HTTP POST, souvent pour transmettre des données au serveur, et renvoie un objet jqXHR.",
+  "jQuery.getJSON()": "Effectue une requête GET et interprète la réponse comme du JSON avant d’appeler le gestionnaire de réussite.",
+  "jQuery.getScript()": "Télécharge puis exécute un fichier JavaScript. Ne l’utilisez que pour charger un script de confiance.",
+  "jQuery.Callbacks()": "Crée une liste de rappels configurable : options comme `once` ou `memory` déterminent si elle peut être relancée ou mémorise son dernier appel.",
+  "jQuery.Deferred()": "Crée un objet différé qui représente une opération asynchrone et permet d’inscrire des réactions pour ses états réussi, échoué et progression.",
+  "jQuery.when()": "Attend une ou plusieurs valeurs ou promesses jQuery et renvoie une promesse agrégée, résolue quand toutes réussissent ou rejetée dès qu’une échoue.",
+  "jQuery.contains()": "Vérifie si un élément DOM contient un autre élément descendant ; l’élément conteneur lui-même n’est pas considéré comme son propre descendant.",
+  "jQuery.data()": "Lit ou stocke une donnée dans le cache jQuery pour un élément DOM, sans écrire d’attribut `data-*` dans le document.",
+  "jQuery.hasData()": "Indique si jQuery a des données ou des gestionnaires associés à l’élément, sans créer de nouvelle entrée dans son cache.",
+  "jQuery.dequeue()": "Démarre la prochaine fonction de la file jQuery d’un élément. Les fonctions de file personnalisée doivent appeler `next()` pour permettre à l’étape suivante de s’exécuter.",
+  "jQuery.queue()": "Lit ou modifie directement la file de fonctions d’un élément DOM ; la forme `.queue()` est souvent plus pratique sur une sélection jQuery.",
+  "jQuery.each()": "Parcourt les propriétés d’un objet ou les valeurs d’un tableau et appelle un rappel avec l’index ou la clé. Retourner `false` interrompt le parcours.",
+  "jQuery.extend()": "Copie les propriétés d’un ou plusieurs objets vers un objet cible. Avec l’option de fusion profonde, les objets imbriqués sont aussi combinés.",
+  "jQuery.grep()": "Filtre un tableau avec une fonction de test et renvoie un nouveau tableau des valeurs conservées.",
+  "jQuery.globalEval()": "Exécute une chaîne comme du JavaScript dans le contexte global de la page. Évitez les chaînes non fiables, qui peuvent exécuter du code arbitraire.",
+  "jQuery.inArray()": "Recherche une valeur dans un tableau et renvoie son index à partir de zéro, ou `-1` si elle n’est pas présente.",
+  "jQuery.isEmptyObject()": "Renvoie `true` si l’objet n’a aucune propriété énumérable propre.",
+  "jQuery.isPlainObject()": "Renvoie `true` pour un objet JavaScript simple, généralement créé avec `{}` ou `new Object()`, mais pas pour les éléments DOM ou les instances de classes.",
+  "jQuery.isXMLDoc()": "Indique si un nœud appartient à un document XML plutôt qu’à un document HTML.",
+  "jQuery.makeArray()": "Convertit une valeur ressemblant à une liste en tableau JavaScript classique.",
+  "jQuery.removeData()": "Supprime une donnée du cache jQuery d’un élément DOM ; cela ne retire pas un attribut `data-*` du HTML.",
+  "jQuery.map()": "Transforme les valeurs d’un tableau ou les propriétés d’un objet avec un rappel, puis rassemble les résultats dans un nouveau tableau.",
+  "jQuery.merge()": "Ajoute les éléments du second tableau à la fin du premier et modifie ce premier tableau.",
+  "jQuery.noConflict()": "Libère le nom global `$` (et éventuellement `jQuery`) pour éviter un conflit avec une autre bibliothèque, tout en renvoyant la référence jQuery.",
+  "jQuery()": "Crée une sélection à partir d’un sélecteur CSS, d’éléments DOM ou d’une collection existante. Avec une fonction en argument, attend que le DOM soit prêt avant de l’exécuter.",
+  "jQuery.noop()": "Fonction vide qui ne fait rien et ne renvoie aucune valeur ; elle sert de rappel par défaut lorsqu’une fonction est facultative.",
+  "jQuery.param()": "Encode un objet ou un tableau de champs en chaîne de requête URL, par exemple pour l’envoyer dans une requête HTTP.",
+  "jQuery.parseHTML()": "Convertit une chaîne HTML en nœuds DOM détachés. Les scripts sont retirés par défaut pour limiter leur exécution involontaire.",
+  "jQuery.parseXML()": "Analyse une chaîne XML et renvoie un document XML DOM ; une chaîne mal formée déclenche une erreur.",
+  "jQuery.uniqueSort()": "Trie des nœuds DOM dans l’ordre du document et supprime les doublons. La fonction ne convient pas à une liste de chaînes ou de nombres.",
+  "jQuery.escapeSelector()": "Échappe les caractères spéciaux d’une valeur pour qu’elle puisse être utilisée comme identifiant dans un sélecteur CSS, par exemple un identifiant contenant un point.",
+  "jQuery.fx.off": "Désactive globalement les effets jQuery en ramenant leurs durées à zéro ; pratique pour réduire les animations ou faciliter certains tests.",
+  "jQuery.ready": "Promesse jQuery résolue lorsque le DOM est prêt. Pour exécuter du code à ce moment, la forme habituelle reste `$(function () { ... })`.",
+  "jQuery.speed": "Fonction interne qui normalise les options d’animation comme la durée, l’accélération et le rappel de fin ; elle est surtout utile aux extensions jQuery.",
+  "Types": "Référence les types employés dans les signatures jQuery et précise les contraintes éventuelles. Elle aide à comprendre les paramètres attendus par les autres API.",
+  "Ajax Events": "Présente les événements globaux émis pendant les requêtes Ajax : démarrage, envoi, succès, erreur et fin. Ils permettent de suivre l’activité Ajax de la page, pas une requête isolée.",
+  ".pushStack()": "Méthode interne qui crée une nouvelle sélection jQuery tout en conservant la sélection précédente, afin que `.end()` puisse y revenir. Elle sert surtout à écrire des extensions.",
+  "jQuery.find()": "Moteur interne de sélection utilisé par jQuery pour rechercher des éléments dans un contexte DOM. Pour le code courant, utilisez plutôt `$(sélecteur)`.",
+  "jQuery.error()": "Lance une exception JavaScript avec le message fourni ; cette méthode est destinée aux erreurs internes ou aux extensions jQuery.",
+  "jQuery.htmlPrefilter()": "Filtre une chaîne HTML avant son insertion par jQuery. C’est un point d’extension interne, rarement nécessaire dans du code applicatif.",
+  "jQuery.holdReady()": "Retarde temporairement les rappels de disponibilité du DOM. Cette méthode est obsolète ; préférez contrôler explicitement le chargement de vos scripts.",
+  "jQuery.proxy()": "Crée une fonction qui appelle une autre fonction avec un `this` fixé et, éventuellement, des arguments préremplis. Elle est obsolète ; `Function.prototype.bind()` est généralement préférable.",
+  "jQuery.support": "Ancien objet de détection des capacités du navigateur, obsolète depuis plusieurs versions. Préférez la détection de fonctionnalité ciblée plutôt que l’identification du navigateur."
+};
+
+const eventDetails = {
+  blur: "se déclenche quand un champ perd le focus ; contrairement à `focusout`, il ne remonte pas dans l’arbre DOM.",
+  change: "se déclenche quand la valeur d’un champ change et que la modification est validée, souvent en quittant le champ.",
+  click: "se déclenche lors d’un clic sur l’élément.",
+  contextmenu: "se déclenche quand l’utilisateur demande le menu contextuel, généralement avec le clic droit.",
+  dblclick: "se déclenche après un double-clic. Il peut aussi déclencher les gestionnaires `click` associés.",
+  error: "signale une erreur de chargement d’une ressource ; il ne remonte pas comme un événement DOM ordinaire.",
+  focus: "se déclenche quand un élément reçoit le focus ; contrairement à `focusin`, il ne remonte pas dans l’arbre DOM.",
+  focusin: "se déclenche quand un élément reçoit le focus et remonte dans l’arbre DOM, ce qui permet la délégation.",
+  focusout: "se déclenche quand un élément perd le focus et remonte dans l’arbre DOM, contrairement à `blur`.",
+  keydown: "se déclenche à l’appui d’une touche, avant sa répétition éventuelle. Il convient aussi aux touches de contrôle.",
+  keypress: "ancien événement de frappe lié aux caractères saisis ; il est obsolète côté navigateur. Préférez `keydown` ou `input` selon le besoin.",
+  keyup: "se déclenche au relâchement d’une touche, après l’action de frappe.",
+  load: "signale qu’une ressource ou une page a fini de charger. Pour attendre que le DOM soit prêt, utilisez plutôt `$(function () { ... })`.",
+  mousedown: "se déclenche quand un bouton de la souris est enfoncé sur l’élément.",
+  mouseenter: "se déclenche quand le pointeur entre dans l’élément, sans se répéter lorsqu’il passe sur ses descendants.",
+  mouseleave: "se déclenche quand le pointeur quitte l’élément, sans se répéter lorsqu’il passe de l’élément à un descendant.",
+  mousemove: "se déclenche pendant le déplacement du pointeur dans l’élément ; il peut être appelé très fréquemment.",
+  mouseout: "se déclenche quand le pointeur quitte l’élément ou l’un de ses descendants et peut donc se répéter entre descendants.",
+  mouseover: "se déclenche quand le pointeur entre dans l’élément ou l’un de ses descendants et peut donc se répéter entre descendants.",
+  mouseup: "se déclenche lorsqu’un bouton de la souris est relâché sur l’élément.",
+  resize: "se déclenche quand la fenêtre change de dimensions ; il concerne principalement `window`.",
+  scroll: "se déclenche lorsque la zone de défilement change de position ; l’événement peut être fréquent pendant le défilement.",
+  select: "se déclenche lorsque l’utilisateur sélectionne du texte dans un champ texte.",
+  submit: "se déclenche lors de la soumission d’un formulaire. Appeler `preventDefault()` dans le gestionnaire empêche l’envoi normal.",
+  unload: "ancien événement de fermeture ou de navigation hors de la page, obsolète et peu fiable. Évitez de l’utiliser pour enregistrer des données."
+};
+
+const callbackDetails = {
+  add: "Ajoute une ou plusieurs fonctions à la liste ; si elle a déjà été déclenchée avec l’option `memory`, les nouvelles fonctions peuvent recevoir le dernier appel.",
+  disable: "Désactive définitivement la liste et supprime ses rappels. Elle ne peut ensuite plus être déclenchée ni alimentée.",
+  disabled: "Indique si la liste a été désactivée avec `disable()`.",
+  empty: "Retire tous les rappels sans désactiver la liste : de nouveaux rappels peuvent encore être ajoutés.",
+  fire: "Appelle tous les rappels avec les arguments fournis, dans leur ordre d’ajout.",
+  fired: "Indique si la liste a déjà été déclenchée au moins une fois.",
+  fireWith: "Déclenche les rappels avec un contexte `this` et un tableau d’arguments choisis par l’appelant.",
+  has: "Vérifie si la liste contient des rappels, ou si un rappel donné en fait partie.",
+  lock: "Empêche les futurs déclenchements. Les rappels déjà mémorisés peuvent encore être invoqués si l’option `memory` est active.",
+  locked: "Indique si la liste a été verrouillée avec `lock()`.",
+  remove: "Retire une ou plusieurs fonctions de la liste sans affecter les autres rappels."
+};
+
+const deferredDetails = {
+  always: "Ajoute un rappel exécuté dans les deux cas : résolution ou rejet. Utile pour libérer une ressource indépendamment du résultat.",
+  catch: "Ajoute un rappel d’échec, équivalent à la branche de rejet de `then()`.",
+  done: "Ajoute un rappel exécuté uniquement lorsque l’opération est résolue avec succès.",
+  fail: "Ajoute un rappel exécuté uniquement lorsque l’opération est rejetée.",
+  notify: "Émet un signal de progression vers les rappels enregistrés avec `progress()`, sans résoudre ni rejeter l’opération.",
+  notifyWith: "Émet un signal de progression en choisissant le contexte `this` et les arguments reçus par les rappels `progress()`.",
+  pipe: "Transforme les valeurs de résolution, de rejet ou de progression en une nouvelle promesse. Cette ancienne API est remplacée par `then()`.",
+  progress: "Enregistre un rappel appelé lors des notifications de progression, tant que l’opération n’est pas résolue ou rejetée.",
+  promise: "Expose l’interface de promesse sans donner accès aux méthodes qui permettraient de résoudre ou de rejeter l’objet différé.",
+  reject: "Rejette l’opération et appelle immédiatement les rappels d’échec inscrits.",
+  rejectWith: "Rejette l’opération en choisissant le contexte `this` et les arguments reçus par les rappels d’échec.",
+  resolve: "Résout l’opération et appelle immédiatement les rappels de réussite inscrits.",
+  resolveWith: "Résout l’opération en choisissant le contexte `this` et les arguments reçus par les rappels de réussite.",
+  state: "Renvoie l’état actuel de l’opération : `pending`, `resolved` ou `rejected`.",
+  then: "Associe des traitements de réussite, d’échec et éventuellement de progression, puis renvoie une nouvelle promesse chaînable."
+};
+
+const eventObjectDetails = {
+  currentTarget: "Élément auquel le gestionnaire actuellement exécuté est attaché ; avec un événement délégué, c’est le descendant qui correspond au sélecteur.",
+  data: "Valeur passée comme argument `data` lors de l’appel à `.on()`.",
+  delegateTarget: "Élément racine sur lequel le gestionnaire délégué a été attaché, contrairement à `currentTarget` qui correspond à l’élément trouvé.",
+  isDefaultPrevented: "Indique si `preventDefault()` a déjà empêché l’action par défaut du navigateur.",
+  isImmediatePropagationStopped: "Indique si `stopImmediatePropagation()` a empêché les autres gestionnaires de cet événement de s’exécuter.",
+  isPropagationStopped: "Indique si `stopPropagation()` a empêché l’événement de remonter vers les ancêtres.",
+  metaKey: "Indique si la touche Meta était enfoncée pendant l’événement, généralement Commande sur macOS ou Windows sur PC.",
+  namespace: "Nom d’espace associé à l’événement déclenché, utile pour distinguer et retirer des groupes de gestionnaires.",
+  pageX: "Position horizontale du pointeur par rapport au document au moment de l’événement.",
+  pageY: "Position verticale du pointeur par rapport au document au moment de l’événement.",
+  preventDefault: "Empêche l’action native associée à l’événement, par exemple la navigation d’un lien ou l’envoi d’un formulaire.",
+  relatedTarget: "Élément d’où vient le pointeur ou vers lequel il se dirige pour les événements de transition comme `mouseover` et `mouseout`.",
+  result: "Valeur renvoyée par le dernier gestionnaire exécuté pour cet événement.",
+  stopImmediatePropagation: "Empêche les gestionnaires suivants du même événement et sa propagation vers les ancêtres.",
+  stopPropagation: "Empêche l’événement de remonter vers les ancêtres, sans annuler les autres gestionnaires du même élément.",
+  target: "Élément DOM à l’origine de l’événement ; avec un gestionnaire délégué, il peut être différent de `currentTarget`.",
+  timeStamp: "Moment auquel le navigateur a créé l’événement, exprimé sous forme d’horodatage.",
+  type: "Nom de l’événement actuellement traité, par exemple `click` ou `keydown`.",
+  which: "Code de la touche ou du bouton de souris associé à l’événement. Pour les touches, préférez généralement `event.key` en JavaScript moderne."
+};
+
+const propertyDetails = {
+  ".jquery": "Renvoie la chaîne de version de jQuery associée à l’objet jQuery.",
+  ".length": "Nombre d’éléments DOM contenus dans l’objet jQuery. Une sélection vide a une longueur de zéro.",
+  "jQuery.readyException()": "Personnalise le signalement d’une exception survenue dans un rappel de disponibilité du DOM.",
+  "jQuery.Deferred.exceptionHook()": "Point d’extension qui signale certaines exceptions lancées dans les rappels d’une promesse jQuery.",
+  "jQuery.Deferred.getErrorHook()": "Fournit un point d’extension permettant d’obtenir une erreur de diagnostic pour tracer l’origine d’une promesse.",
+  "jQuery.cssHooks": "Table de points d’extension pour lire ou définir certaines propriétés CSS avec un traitement spécifique.",
+  "jQuery.fn.extend()": "Ajoute des méthodes à `jQuery.fn`, donc à toutes les sélections jQuery. Les méthodes ajoutées peuvent être chaînées si elles renvoient `this`.",
+};
+
+function selectorExplanation(name) {
+  if (/^Child Selector/.test(name)) return relationshipSelectorExplanations["Child Selector"];
+  if (/^Descendant Selector/.test(name)) return relationshipSelectorExplanations["Descendant Selector"];
+  if (/^Next Adjacent Selector/.test(name)) return relationshipSelectorExplanations["Next Adjacent Selector"];
+  if (/^Next Siblings Selector/.test(name)) return relationshipSelectorExplanations["Next Siblings Selector"];
+  if (/^Multiple Selector/.test(name)) return relationshipSelectorExplanations["Multiple Selector"];
+  if (/^Attribute Contains Prefix/.test(name)) return selectorExplanations["attribute-prefix"];
+  if (/^Attribute Contains Word/.test(name)) return selectorExplanations["attribute-word"];
+  if (/^Attribute Contains/.test(name)) return selectorExplanations["attribute-contains"];
+  if (/^Attribute Ends With/.test(name)) return selectorExplanations["attribute-ends"];
+  if (/^Attribute Equals/.test(name)) return selectorExplanations["attribute-equals"];
+  if (/^Attribute Not Equal/.test(name)) return selectorExplanations["attribute-not-equals"];
+  if (/^Attribute Starts With/.test(name)) return selectorExplanations["attribute-starts"];
+  const selector = name.match(/\[[^\]]+\]/)?.[0] || name.match(/[“"]([^”"]+)[”"]/)?.[1] || name.match(/^[:*][^\s]*/)?.[0];
+  return selectorExplanations[selector] || selectorExplanations[selector?.replace(/\(.*\)/, "()")];
+}
+
 function explainEntry(item) {
-  if (item.explanation) return item.explanation;
   const name = item.name;
   const category = item.category.toLowerCase();
+  const callbackMethod = name.match(/^callbacks\.([^.]+)\(\)$/)?.[1];
+  const deferredMethod = name.match(/^deferred\.([^.]+)\(\)$/)?.[1];
+  const eventObjectProperty = name.match(/^event\.(.+)$/)?.[1].replace(/\(\)$/, "");
+  const namedEvent = name.match(/^(.+?) event$/i)?.[1];
+  const shorthandEvent = name.match(/^\.([\w]+)\(\)$/)?.[1];
+  const legacyAjaxEvent = name.match(/^\.(ajaxComplete|ajaxError|ajaxSend|ajaxStart|ajaxStop|ajaxSuccess)\(\)$/)?.[1];
+  const ajaxEventDescriptions = {
+    ajaxComplete: "se déclenche après la fin de chaque requête Ajax, qu’elle ait réussi ou échoué.",
+    ajaxError: "se déclenche lorsqu’une requête Ajax échoue ; utilisez-le pour journaliser ou signaler les erreurs globales.",
+    ajaxSend: "se déclenche juste avant l’envoi de chaque requête Ajax, ce qui permet par exemple d’afficher un indicateur de chargement.",
+    ajaxStart: "se déclenche lorsque la première requête Ajax globale commence, et non à chaque nouvelle requête simultanée.",
+    ajaxStop: "se déclenche lorsque toutes les requêtes Ajax globales en cours sont terminées.",
+    ajaxSuccess: "se déclenche après la réussite d’une requête Ajax globale. Il concerne les requêtes de la page, pas seulement une requête donnée."
+  };
+  const namedAjaxEvent = namedEvent && ajaxEventDescriptions[namedEvent] ? namedEvent : null;
+  const detail = apiExplanations[name]
+    || ((/\bselector\b/i.test(name) || /^[:*]/.test(name)) ? selectorExplanation(name) : null)
+    || (callbackMethod ? callbackDetails[callbackMethod] : null)
+    || (deferredMethod ? deferredDetails[deferredMethod] : null)
+    || (eventObjectProperty ? eventObjectDetails[eventObjectProperty] : null)
+    || (namedEvent ? eventDetails[namedEvent] : null)
+    || (shorthandEvent && eventDetails[shorthandEvent] ? `Ancienne méthode raccourcie pour écouter ou déclencher l’événement ${shorthandEvent} ; préférez .on("${shorthandEvent}", gestionnaire) ou .trigger("${shorthandEvent}"). L’événement ${eventDetails[shorthandEvent]}` : null)
+    || (legacyAjaxEvent ? `Ancienne méthode raccourcie pour l’événement global ${legacyAjaxEvent} ; préférez .on("${legacyAjaxEvent}", gestionnaire) sur document. L’événement ${ajaxEventDescriptions[legacyAjaxEvent]}` : null)
+    || (namedAjaxEvent ? `Événement global Ajax qui ${ajaxEventDescriptions[namedAjaxEvent]}` : null)
+    || propertyDetails[name];
+  if (detail) {
+    let result = `${name} — ${detail}`;
+    if (/deprecated/i.test(item.officialCategory || item.category) && !/obsolète|ancienne méthode|ancienne forme/i.test(detail)) result += " Cette forme est obsolète : préférez l’API de remplacement citée dans la documentation officielle.";
+    return result;
+  }
+  if (item.explanation) return item.explanation;
   let explanation;
 
   if (/\bselector\b/i.test(name) || /^[:*]/.test(name)) {
